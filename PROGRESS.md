@@ -5,7 +5,7 @@
 | 0 | Preflight and skeleton | DONE |
 | 1 | Data | DONE |
 | 2 | Baselines | DONE |
-| 3 | CNN | TODO |
+| 3 | CNN | DONE |
 | 4 | Final test | TODO |
 | 5 | Demo | TODO |
 | 6 | Write-up | TODO |
@@ -36,3 +36,13 @@
 - Missed: macro F1 is 4.4 points under the earlier 0.58 estimate, mostly class F. See
   `docs/DECISIONS.md`.
 - `make verify`: exit 0, 54 tests.
+
+## Phase 3 (2026-12-27)
+
+- M2 and M3 (253,860 parameters). M3 memorises 100 beats perfectly, random labels and real.
+- E3 on DS1 folds, in `reports/e3/`: balanced sampling chosen. Every run is in `folds.json`.
+- M3 on held-out training patients: macro F1 0.510, S recall 42.1% at 30.9% precision, V recall
+  85.6% at 52.7% precision. M2 (shape only) macro F1 0.358.
+- Settings for the final models are in `config/final.yaml`: M2 stops at epoch 5, M3 at epoch 12.
+- DS2, INCART and SVDB were not used.
+- `make verify`: exit 0, 69 tests.

@@ -1,0 +1,541 @@
+{
+  "device": "cuda",
+  "beats": 50993,
+  "methods": {
+    "plain": {
+      "epoch": 11,
+      "best_epochs": [
+        24,
+        13,
+        4,
+        3,
+        21,
+        24,
+        4,
+        6,
+        2,
+        13,
+        32,
+        11,
+        7,
+        2,
+        32
+      ],
+      "classes": {
+        "N": {
+          "recall": 0.9137,
+          "recall_interval": [
+            0.8227,
+            0.9917
+          ],
+          "precision": 0.9754,
+          "precision_interval": [
+            0.9526,
+            0.9937
+          ],
+          "f1": 0.9435,
+          "f1_interval": [
+            0.894,
+            0.9834
+          ]
+        },
+        "S": {
+          "recall": 0.2828,
+          "recall_interval": [
+            0.1381,
+            0.498
+          ],
+          "precision": 0.3103,
+          "precision_interval": [
+            0.081,
+            0.7228
+          ],
+          "f1": 0.296,
+          "f1_interval": [
+            0.1068,
+            0.4842
+          ]
+        },
+        "V": {
+          "recall": 0.8494,
+          "recall_interval": [
+            0.7212,
+            0.942
+          ],
+          "precision": 0.4698,
+          "precision_interval": [
+            0.2349,
+            0.8764
+          ],
+          "f1": 0.605,
+          "f1_interval": [
+            0.3669,
+            0.8593
+          ]
+        },
+        "F": {
+          "recall": 0.0193,
+          "recall_interval": [
+            0.0,
+            0.3797
+          ],
+          "precision": 0.0238,
+          "precision_interval": [
+            0.0,
+            0.1181
+          ],
+          "f1": 0.0213,
+          "f1_interval": [
+            0.0,
+            0.1194
+          ]
+        }
+      },
+      "macro_f1": 0.4665,
+      "macro_f1_interval": [
+        0.3812,
+        0.5663
+      ],
+      "macro_f1_by_seed": [
+        0.4644,
+        0.4539,
+        0.4834
+      ],
+      "accuracy": 0.89,
+      "accuracy_interval": [
+        0.8077,
+        0.9583
+      ],
+      "confusion_all_seeds": [
+        [
+          125670,
+          988,
+          10050,
+          833
+        ],
+        [
+          1378,
+          801,
+          644,
+          9
+        ],
+        [
+          780,
+          789,
+          9653,
+          142
+        ],
+        [
+          1017,
+          3,
+          198,
+          24
+        ]
+      ]
+    },
+    "class_weights": {
+      "epoch": 7,
+      "best_epochs": [
+        19,
+        9,
+        7,
+        3,
+        7,
+        7,
+        1,
+        1,
+        17,
+        30,
+        4,
+        6,
+        2,
+        10,
+        29
+      ],
+      "classes": {
+        "N": {
+          "recall": 0.9155,
+          "recall_interval": [
+            0.8322,
+            0.985
+          ],
+          "precision": 0.9824,
+          "precision_interval": [
+            0.9661,
+            0.9948
+          ],
+          "f1": 0.9477,
+          "f1_interval": [
+            0.9003,
+            0.9838
+          ]
+        },
+        "S": {
+          "recall": 0.3531,
+          "recall_interval": [
+            0.2029,
+            0.5571
+          ],
+          "precision": 0.3234,
+          "precision_interval": [
+            0.0994,
+            0.684
+          ],
+          "f1": 0.3376,
+          "f1_interval": [
+            0.1397,
+            0.5209
+          ]
+        },
+        "V": {
+          "recall": 0.8718,
+          "recall_interval": [
+            0.7134,
+            0.9691
+          ],
+          "precision": 0.5006,
+          "precision_interval": [
+            0.2638,
+            0.8633
+          ],
+          "f1": 0.636,
+          "f1_interval": [
+            0.3931,
+            0.86
+          ]
+        },
+        "F": {
+          "recall": 0.1143,
+          "recall_interval": [
+            0.0444,
+            0.3911
+          ],
+          "precision": 0.0738,
+          "precision_interval": [
+            0.0015,
+            0.301
+          ],
+          "f1": 0.0897,
+          "f1_interval": [
+            0.0029,
+            0.1631
+          ]
+        }
+      },
+      "macro_f1": 0.5028,
+      "macro_f1_interval": [
+        0.3977,
+        0.6034
+      ],
+      "macro_f1_by_seed": [
+        0.5048,
+        0.5243,
+        0.4825
+      ],
+      "accuracy": 0.8953,
+      "accuracy_interval": [
+        0.8197,
+        0.9579
+      ],
+      "confusion_all_seeds": [
+        [
+          125914,
+          1109,
+          8850,
+          1668
+        ],
+        [
+          1200,
+          1000,
+          618,
+          14
+        ],
+        [
+          379,
+          978,
+          9907,
+          100
+        ],
+        [
+          679,
+          5,
+          416,
+          142
+        ]
+      ]
+    },
+    "balanced": {
+      "epoch": 12,
+      "best_epochs": [
+        1,
+        12,
+        4,
+        12,
+        21,
+        16,
+        12,
+        2,
+        2,
+        13,
+        10,
+        17,
+        4,
+        8,
+        32
+      ],
+      "classes": {
+        "N": {
+          "recall": 0.9189,
+          "recall_interval": [
+            0.8398,
+            0.9849
+          ],
+          "precision": 0.9831,
+          "precision_interval": [
+            0.9683,
+            0.9949
+          ],
+          "f1": 0.9499,
+          "f1_interval": [
+            0.9057,
+            0.9847
+          ]
+        },
+        "S": {
+          "recall": 0.4206,
+          "recall_interval": [
+            0.228,
+            0.7553
+          ],
+          "precision": 0.3087,
+          "precision_interval": [
+            0.0932,
+            0.6194
+          ],
+          "f1": 0.3561,
+          "f1_interval": [
+            0.1445,
+            0.571
+          ]
+        },
+        "V": {
+          "recall": 0.8559,
+          "recall_interval": [
+            0.7155,
+            0.9546
+          ],
+          "precision": 0.5266,
+          "precision_interval": [
+            0.2894,
+            0.8614
+          ],
+          "f1": 0.652,
+          "f1_interval": [
+            0.4227,
+            0.8586
+          ]
+        },
+        "F": {
+          "recall": 0.1103,
+          "recall_interval": [
+            0.0238,
+            0.4571
+          ],
+          "precision": 0.0653,
+          "precision_interval": [
+            0.0007,
+            0.2642
+          ],
+          "f1": 0.082,
+          "f1_interval": [
+            0.0014,
+            0.156
+          ]
+        }
+      },
+      "macro_f1": 0.51,
+      "macro_f1_interval": [
+        0.4054,
+        0.6184
+      ],
+      "macro_f1_by_seed": [
+        0.5212,
+        0.5121,
+        0.5045
+      ],
+      "accuracy": 0.8984,
+      "accuracy_interval": [
+        0.8263,
+        0.9591
+      ],
+      "confusion_all_seeds": [
+        [
+          126383,
+          1843,
+          7717,
+          1598
+        ],
+        [
+          1090,
+          1191,
+          539,
+          12
+        ],
+        [
+          489,
+          798,
+          9726,
+          351
+        ],
+        [
+          590,
+          26,
+          489,
+          137
+        ]
+      ]
+    }
+  },
+  "chosen": "balanced",
+  "chosen_minus": {
+    "plain": [
+      0.0037,
+      0.074
+    ],
+    "class_weights": [
+      -0.0127,
+      0.0342
+    ]
+  },
+  "m2": {
+    "epoch": 5,
+    "best_epochs": [
+      10,
+      15,
+      2,
+      8,
+      9,
+      8,
+      5,
+      1,
+      2,
+      2,
+      6,
+      21,
+      3,
+      2,
+      4
+    ],
+    "classes": {
+      "N": {
+        "recall": 0.6616,
+        "recall_interval": [
+          0.5212,
+          0.7936
+        ],
+        "precision": 0.9847,
+        "precision_interval": [
+          0.9708,
+          0.9947
+        ],
+        "f1": 0.7915,
+        "f1_interval": [
+          0.6816,
+          0.8795
+        ]
+      },
+      "S": {
+        "recall": 0.4361,
+        "recall_interval": [
+          0.105,
+          0.6474
+        ],
+        "precision": 0.0623,
+        "precision_interval": [
+          0.0083,
+          0.1469
+        ],
+        "f1": 0.1091,
+        "f1_interval": [
+          0.0154,
+          0.2331
+        ]
+      },
+      "V": {
+        "recall": 0.9321,
+        "recall_interval": [
+          0.847,
+          0.9811
+        ],
+        "precision": 0.3062,
+        "precision_interval": [
+          0.1533,
+          0.5786
+        ],
+        "f1": 0.461,
+        "f1_interval": [
+          0.2626,
+          0.7152
+        ]
+      },
+      "F": {
+        "recall": 0.2101,
+        "recall_interval": [
+          0.0,
+          0.4809
+        ],
+        "precision": 0.0423,
+        "precision_interval": [
+          0.0,
+          0.1411
+        ],
+        "f1": 0.0705,
+        "f1_interval": [
+          0.0,
+          0.1671
+        ]
+      }
+    },
+    "macro_f1": 0.358,
+    "macro_f1_interval": [
+      0.2671,
+      0.4587
+    ],
+    "macro_f1_by_seed": [
+      0.3568,
+      0.3625,
+      0.3563
+    ],
+    "accuracy": 0.6739,
+    "accuracy_interval": [
+      0.5445,
+      0.794
+    ],
+    "confusion_all_seeds": [
+      [
+        90999,
+        18123,
+        22720,
+        5699
+      ],
+      [
+        634,
+        1235,
+        902,
+        61
+      ],
+      [
+        204,
+        425,
+        10592,
+        143
+      ],
+      [
+        572,
+        31,
+        378,
+        261
+      ]
+    ]
+  }
+}

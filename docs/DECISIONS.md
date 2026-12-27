@@ -66,3 +66,12 @@ Fixed before cross-validation was run:
   one shared epoch: the median of the best epochs. This avoids each fold picking its own lucky
   epoch, and matches how the final models are trained.
 - Final models follow the same 40-epoch learning-rate curve and stop at the shared epoch.
+
+Seen after the run (nothing was changed because of it):
+
+- Balanced sampling was chosen (macro F1 0.510). The folds cannot tell it apart from class weights
+  (0.503). It is ahead of plain loss (0.467).
+- A fold's best epoch ranged from 1 to 32 for the same method. With rare classes held by one or
+  two patients, validation macro F1 is a noisy guide, so the shared epoch is a rough choice.
+- V precision is 53%. Most false V calls are in fold 4, on normal beats of records 203, 207, 114
+  and 108 (checked with seed 0), whose shapes are unusual. The other four folds are 86% to 100%.

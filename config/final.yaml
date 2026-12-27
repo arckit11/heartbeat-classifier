@@ -1,0 +1,5 @@
+# Written by `heartbeat train` from the DS1 folds. The final models use these.
+# Each trains on all of DS1, on the same learning-rate curve, and stops at its epoch.
+method: balanced
+m2_epochs: 5
+m3_epochs: 12

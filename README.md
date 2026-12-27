@@ -4,8 +4,9 @@ A small PyTorch model that labels heartbeats in ECG recordings, tested on patien
 
 **Learning project. Not a medical device. Not for diagnosis.**
 
-Work in progress: see [PROGRESS.md](PROGRESS.md). The data pipeline and the
-baselines are built: see [reports/e1/results.md](reports/e1/results.md).
+Work in progress: see [PROGRESS.md](PROGRESS.md). The data pipeline, the
+baselines and the CNN are built. So far: [baselines](reports/e1/results.md) and
+[cross-validation on training patients](reports/e3/results.md). The CNN is not tested yet.
 
 ## Run it
 
@@ -16,6 +17,7 @@ uv sync
 uv run heartbeat download
 uv run heartbeat prepare
 uv run heartbeat evaluate e1
+uv run heartbeat train       # cross-validation, about 40 minutes on an RTX 4050
 ```
 
 Sources and licences: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
