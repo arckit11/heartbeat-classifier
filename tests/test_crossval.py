@@ -9,7 +9,7 @@ import yaml
 from heartbeat.crossval import best_epoch, fold_masks, run_cross_validation
 from heartbeat.data.prepare import load_config, save_record
 from heartbeat.data.splits import DS1
-from heartbeat.experiments import load_beats
+from heartbeat.models.features import load_beats
 from heartbeat.settings import Settings, load_settings
 from tests.test_experiments import made_up_record
 

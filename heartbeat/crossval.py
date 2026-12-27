@@ -18,9 +18,8 @@ from heartbeat.data.labels import CLASS_NAMES
 from heartbeat.data.prepare import Config
 from heartbeat.data.splits import DS1
 from heartbeat.evaluate import metrics, number, percent, score, with_interval
-from heartbeat.experiments import load_beats
 from heartbeat.models.cnn import BeatNet
-from heartbeat.models.features import BeatSet
+from heartbeat.models.features import BeatSet, load_beats
 from heartbeat.settings import Settings
 from heartbeat.train import METHODS, default_device, fit, predict
 

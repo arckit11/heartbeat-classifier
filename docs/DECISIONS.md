@@ -75,3 +75,15 @@ Seen after the run (nothing was changed because of it):
   two patients, validation macro F1 is a noisy guide, so the shared epoch is a rough choice.
 - V precision is 53%. Most false V calls are in fold 4, on normal beats of records 203, 207, 114
   and 108 (checked with seed 0), whose shapes are unusual. The other four folds are 86% to 100%.
+
+## Phase 4
+
+Fixed before DS2, INCART or SVDB were scored with these models:
+
+- Scores for M2 and M3 are the average over 5 seeds, with the lowest and highest seed. Intervals
+  resample patients and are for that average.
+- Targets T1 to T3 are judged on M3's average on DS2.
+- The demo will use seed 0, whatever it scores.
+- E1 trains M3 on the random split with the settings chosen on patient folds, for the same epochs.
+- "Worst patients" in E5 are the DS2 records with the most missed and false S and V beats.
+- DS2 had already been scored once with M1 in Phase 2. M1 is unchanged.

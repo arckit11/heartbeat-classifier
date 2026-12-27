@@ -11,9 +11,10 @@ import numpy as np
 from numpy.lib.stride_tricks import sliding_window_view
 from numpy.typing import NDArray
 
-from heartbeat.data.prepare import Config, Record, usable
+from heartbeat.data.prepare import Config, Record, load_record, usable
 from heartbeat.data.signal import Positions
 from heartbeat.data.windows import cut_windows, fits
+from heartbeat.settings import Settings
 
 TIMING_NAMES = (
     "gap_before",
@@ -115,4 +116,17 @@ def record_beats(config: Config, record: Record, side: int) -> BeatSet:
         labels=record.labels[keep].astype(np.int64),
         patients=np.full(count, record.patient),
         records=np.full(count, record.name),
+    )
+
+
+def load_beats(
+    config: Config, settings: Settings, records: Sequence[str], db: str = "mitdb"
+) -> BeatSet:
+    """The usable beats of the named prepared records."""
+    folder = config.processed_dir / db
+    return join(
+        [
+            record_beats(config, load_record(folder / f"{name}.npz"), settings.neighbours)
+            for name in records
+        ]
     )

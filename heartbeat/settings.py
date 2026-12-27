@@ -29,6 +29,7 @@ class Settings:
     cnn: CnnSettings
     folds: tuple[tuple[str, ...], ...]
     cv_seeds: tuple[int, ...]
+    final_seeds: tuple[int, ...]
 
 
 def load_settings(path: Path = Path("config/train.yaml")) -> Settings:
@@ -44,4 +45,5 @@ def load_settings(path: Path = Path("config/train.yaml")) -> Settings:
         cnn=CnnSettings(**cnn, **augment),
         folds=tuple(tuple(fold) for fold in raw["folds"]),
         cv_seeds=tuple(raw["cv_seeds"]),
+        final_seeds=tuple(raw["final_seeds"]),
     )

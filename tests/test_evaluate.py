@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from heartbeat.bootstrap import confusion
-from heartbeat.evaluate import largest_patient_share, markdown, metrics, score
+from heartbeat.evaluate import difference, largest_patient_share, markdown, metrics, score
 from heartbeat.settings import load_settings
 
 N, S, V, F = 0, 1, 2, 3
@@ -43,3 +43,23 @@ def test_share_of_each_class_from_its_biggest_patient() -> None:
     true = np.array([N, N, N, S, S, V])
     patients = np.array(["a", "a", "b", "b", "b", "a"])
     assert largest_patient_share(true, patients) == [0.6667, 1.0, 1.0, None]
+
+
+def test_several_seeds_are_scored_one_by_one_and_averaged() -> None:
+    patients = np.array(["a", "b"] * 5)
+    result = score(TRUE, [TRUE, PREDICTED], patients, load_settings())
+    assert result["seeds"] == 2
+    assert result["beats"] == 10
+    assert result["classes"]["S"]["recall"] == 0.75  # 1.0 and 0.5
+    assert result["classes"]["S"]["recall_seeds"] == [0.5, 1.0]
+    assert result["classes"]["F"]["precision"] == 1.0  # only one seed ever predicted F
+    assert result["macro_f1"] == pytest.approx((1 + 11 / 24) / 2, abs=1e-4)
+    assert "Average of 2 seeds" in markdown("Test", result)
+
+
+def test_difference_of_a_model_from_itself_is_zero() -> None:
+    patients = np.array(["a", "b"] * 5)
+    same = difference(TRUE, [PREDICTED], [PREDICTED], patients, load_settings())
+    assert same["macro_f1"] == {"value": 0.0, "interval": [0.0, 0.0]}
+    better = difference(TRUE, [TRUE], [PREDICTED], patients, load_settings())
+    assert better["V"]["recall"]["value"] == 0.5

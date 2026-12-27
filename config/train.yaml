@@ -27,6 +27,8 @@ cnn:
 
 # Each cross-validation run is repeated with these seeds.
 cv_seeds: [0, 1, 2]
+# The final models are trained once with each of these. The demo uses the first.
+final_seeds: [0, 1, 2, 3, 4]
 
 # Five folds of DS1 by patient, chosen by hand so each has S and F beats to be scored on.
 # Record 208 holds 372 of the 414 F beats, so the fold that holds it out learns F from 42.

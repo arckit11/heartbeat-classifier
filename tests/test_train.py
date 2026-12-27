@@ -6,8 +6,7 @@ import torch
 
 from heartbeat.data.prepare import load_config
 from heartbeat.data.splits import DS1
-from heartbeat.experiments import load_beats
-from heartbeat.models.features import BeatSet
+from heartbeat.models.features import BeatSet, load_beats
 from heartbeat.settings import load_settings
 from heartbeat.train import augment, class_weights, default_device, epoch_order, fit, predict
 
