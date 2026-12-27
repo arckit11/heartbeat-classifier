@@ -19,6 +19,6 @@ verify-web:
 demo:
 	cd web && npm ci && npm run build && npm run preview
 
-# Fails on purpose until it is written, so nothing looks done early.
+# Every number in the README must come from a file in reports/.
 check-claims:
-	@echo "check-claims: not built yet"; exit 1
+	uv run --locked python scripts/check_claims.py
