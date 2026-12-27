@@ -6,7 +6,7 @@
 | 1 | Data | DONE |
 | 2 | Baselines | DONE |
 | 3 | CNN | DONE |
-| 4 | Final test | TODO |
+| 4 | Final test | DONE |
 | 5 | Demo | TODO |
 | 6 | Write-up | TODO |
 
@@ -46,3 +46,14 @@
 - Settings for the final models are in `config/final.yaml`: M2 stops at epoch 5, M3 at epoch 12.
 - DS2, INCART and SVDB were not used.
 - `make verify`: exit 0, 69 tests.
+
+## Phase 4 (2026-12-27)
+
+- Final models: 5 seeds each of M2 and M3. Settings and code committed before scoring
+  (`reports/run.json` names the commit).
+- DS2, INCART and SVDB scored once with the CNNs. M1 had been scored on DS2 in Phase 2, and gave
+  identical numbers here.
+- Reports: E1 (with the main chart), E2, E4, E5 and `reports/targets.md`.
+- **Missed targets:** V recall 86.3% and V precision 66.5% (goal 88%), macro F1 0.534 (goal
+  above 0.60). Met: S recall 53.9%, S precision 40.6%, 253,860 parameters.
+- `make verify`: exit 0, 73 tests.

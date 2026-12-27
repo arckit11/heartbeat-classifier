@@ -447,6 +447,613 @@
       ]
     ]
   },
+  "cnn_random_split_wrong": {
+    "beats": 49684,
+    "patients": 43,
+    "classes": {
+      "N": {
+        "beats": 44405,
+        "from_one_patient": 0.0417,
+        "recall": 0.9877,
+        "recall_interval": [
+          0.9795,
+          0.994
+        ],
+        "recall_seeds": [
+          0.9807,
+          0.9911
+        ],
+        "precision": 0.9989,
+        "precision_interval": [
+          0.9983,
+          0.9993
+        ],
+        "precision_seeds": [
+          0.9987,
+          0.9992
+        ],
+        "f1": 0.9933,
+        "f1_interval": [
+          0.989,
+          0.9965
+        ],
+        "f1_seeds": [
+          0.9898,
+          0.9949
+        ]
+      },
+      "S": {
+        "beats": 1392,
+        "from_one_patient": 0.4921,
+        "recall": 0.9747,
+        "recall_interval": [
+          0.9269,
+          0.9881
+        ],
+        "recall_seeds": [
+          0.9698,
+          0.9799
+        ],
+        "precision": 0.8279,
+        "precision_interval": [
+          0.6088,
+          0.9257
+        ],
+        "precision_seeds": [
+          0.8195,
+          0.8408
+        ],
+        "f1": 0.8953,
+        "f1_interval": [
+          0.7392,
+          0.9542
+        ],
+        "f1_seeds": [
+          0.8893,
+          0.9029
+        ]
+      },
+      "V": {
+        "beats": 3503,
+        "from_one_patient": 0.141,
+        "recall": 0.9844,
+        "recall_interval": [
+          0.9666,
+          0.9939
+        ],
+        "recall_seeds": [
+          0.9814,
+          0.9869
+        ],
+        "precision": 0.9676,
+        "precision_interval": [
+          0.9375,
+          0.9855
+        ],
+        "precision_seeds": [
+          0.9576,
+          0.982
+        ],
+        "f1": 0.9759,
+        "f1_interval": [
+          0.9568,
+          0.9876
+        ],
+        "f1_seeds": [
+          0.9711,
+          0.9817
+        ]
+      },
+      "F": {
+        "beats": 384,
+        "from_one_patient": 0.4792,
+        "recall": 0.9115,
+        "recall_interval": [
+          0.4696,
+          0.9366
+        ],
+        "recall_seeds": [
+          0.8802,
+          0.9453
+        ],
+        "precision": 0.6486,
+        "precision_interval": [
+          0.3163,
+          0.8444
+        ],
+        "precision_seeds": [
+          0.4144,
+          0.8149
+        ],
+        "f1": 0.7472,
+        "f1_interval": [
+          0.3778,
+          0.8791
+        ],
+        "f1_seeds": [
+          0.5762,
+          0.8475
+        ]
+      }
+    },
+    "macro_f1": 0.9029,
+    "macro_f1_interval": [
+      0.799,
+      0.9419
+    ],
+    "accuracy": 0.9865,
+    "accuracy_interval": [
+      0.9782,
+      0.9929
+    ],
+    "confusion": [
+      [
+        43858,
+        275,
+        85,
+        187
+      ],
+      [
+        22,
+        1357,
+        13,
+        0
+      ],
+      [
+        12,
+        7,
+        3448,
+        36
+      ],
+      [
+        16,
+        0,
+        18,
+        350
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        98.7691,
+        0.6188,
+        0.1914,
+        0.4207
+      ],
+      [
+        1.5661,
+        97.4713,
+        0.9483,
+        0.0144
+      ],
+      [
+        0.3311,
+        0.1998,
+        98.4413,
+        1.0277
+      ],
+      [
+        4.1146,
+        0.1042,
+        4.6354,
+        91.1458
+      ]
+    ],
+    "seeds": 5,
+    "macro_f1_seeds": [
+      0.8588,
+      0.9258
+    ],
+    "training_beats": 50993,
+    "training_from_one_patient": {
+      "N": 0.0403,
+      "S": 0.5018,
+      "V": 0.1421,
+      "F": 0.4641
+    },
+    "patients_in_both_sets": 43
+  },
+  "cnn_patient_split": {
+    "beats": 49684,
+    "patients": 22,
+    "classes": {
+      "N": {
+        "beats": 44239,
+        "from_one_patient": 0.0621,
+        "recall": 0.8694,
+        "recall_interval": [
+          0.7615,
+          0.9546
+        ],
+        "recall_seeds": [
+          0.8478,
+          0.8773
+        ],
+        "precision": 0.9706,
+        "precision_interval": [
+          0.9294,
+          0.9981
+        ],
+        "precision_seeds": [
+          0.961,
+          0.9787
+        ],
+        "f1": 0.9171,
+        "f1_interval": [
+          0.85,
+          0.9655
+        ],
+        "f1_seeds": [
+          0.9086,
+          0.921
+        ]
+      },
+      "S": {
+        "beats": 1837,
+        "from_one_patient": 0.7523,
+        "recall": 0.5388,
+        "recall_interval": [
+          0.4432,
+          0.6956
+        ],
+        "recall_seeds": [
+          0.3593,
+          0.6935
+        ],
+        "precision": 0.4062,
+        "precision_interval": [
+          0.072,
+          0.6959
+        ],
+        "precision_seeds": [
+          0.3051,
+          0.5295
+        ],
+        "f1": 0.4613,
+        "f1_interval": [
+          0.1247,
+          0.5949
+        ],
+        "f1_seeds": [
+          0.33,
+          0.6005
+        ]
+      },
+      "V": {
+        "beats": 3220,
+        "from_one_patient": 0.2578,
+        "recall": 0.8627,
+        "recall_interval": [
+          0.7215,
+          0.9464
+        ],
+        "recall_seeds": [
+          0.8158,
+          0.9124
+        ],
+        "precision": 0.6652,
+        "precision_interval": [
+          0.4515,
+          0.8953
+        ],
+        "precision_seeds": [
+          0.5469,
+          0.7244
+        ],
+        "f1": 0.7481,
+        "f1_interval": [
+          0.5712,
+          0.8927
+        ],
+        "f1_seeds": [
+          0.6839,
+          0.7861
+        ]
+      },
+      "F": {
+        "beats": 388,
+        "from_one_patient": 0.933,
+        "recall": 0.0588,
+        "recall_interval": [
+          0.0308,
+          0.4
+        ],
+        "recall_seeds": [
+          0.0052,
+          0.1598
+        ],
+        "precision": 0.0059,
+        "precision_interval": [
+          0.0002,
+          0.033
+        ],
+        "precision_seeds": [
+          0.001,
+          0.0143
+        ],
+        "f1": 0.0106,
+        "f1_interval": [
+          0.0004,
+          0.0381
+        ],
+        "f1_seeds": [
+          0.0016,
+          0.0262
+        ]
+      }
+    },
+    "macro_f1": 0.5343,
+    "macro_f1_interval": [
+      0.4382,
+      0.5907
+    ],
+    "accuracy": 0.8504,
+    "accuracy_interval": [
+      0.7555,
+      0.9315
+    ],
+    "confusion": [
+      [
+        38461,
+        1394,
+        1309,
+        3074
+      ],
+      [
+        714,
+        990,
+        129,
+        4
+      ],
+      [
+        112,
+        45,
+        2778,
+        286
+      ],
+      [
+        345,
+        2,
+        18,
+        23
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        86.9396,
+        3.1515,
+        2.9594,
+        6.9495
+      ],
+      [
+        38.8677,
+        53.8813,
+        7.0114,
+        0.2395
+      ],
+      [
+        3.4658,
+        1.3851,
+        86.2733,
+        8.8758
+      ],
+      [
+        88.9691,
+        0.4639,
+        4.6907,
+        5.8763
+      ]
+    ],
+    "seeds": 5,
+    "macro_f1_seeds": [
+      0.4972,
+      0.5708
+    ],
+    "training_beats": 50993,
+    "training_from_one_patient": {
+      "N": 0.0697,
+      "S": 0.4057,
+      "V": 0.2619,
+      "F": 0.8986
+    },
+    "patients_in_both_sets": 1
+  },
+  "cnn_patient_split_without_202": {
+    "beats": 47549,
+    "patients": 21,
+    "classes": {
+      "N": {
+        "beats": 42179,
+        "from_one_patient": 0.0651,
+        "recall": 0.8663,
+        "recall_interval": [
+          0.753,
+          0.9516
+        ],
+        "recall_seeds": [
+          0.8426,
+          0.8744
+        ],
+        "precision": 0.9692,
+        "precision_interval": [
+          0.926,
+          0.9979
+        ],
+        "precision_seeds": [
+          0.9592,
+          0.9776
+        ],
+        "f1": 0.9148,
+        "f1_interval": [
+          0.8466,
+          0.9633
+        ],
+        "f1_seeds": [
+          0.9051,
+          0.9183
+        ]
+      },
+      "S": {
+        "beats": 1782,
+        "from_one_patient": 0.7755,
+        "recall": 0.5279,
+        "recall_interval": [
+          0.3561,
+          0.6382
+        ],
+        "recall_seeds": [
+          0.3418,
+          0.6869
+        ],
+        "precision": 0.4083,
+        "precision_interval": [
+          0.0554,
+          0.7121
+        ],
+        "precision_seeds": [
+          0.3144,
+          0.5421
+        ],
+        "f1": 0.4581,
+        "f1_interval": [
+          0.098,
+          0.5963
+        ],
+        "f1_seeds": [
+          0.3275,
+          0.6059
+        ]
+      },
+      "V": {
+        "beats": 3201,
+        "from_one_patient": 0.2593,
+        "recall": 0.8622,
+        "recall_interval": [
+          0.7179,
+          0.9502
+        ],
+        "recall_seeds": [
+          0.8151,
+          0.9119
+        ],
+        "precision": 0.6645,
+        "precision_interval": [
+          0.4448,
+          0.8926
+        ],
+        "precision_seeds": [
+          0.5463,
+          0.724
+        ],
+        "f1": 0.7474,
+        "f1_interval": [
+          0.5581,
+          0.8934
+        ],
+        "f1_seeds": [
+          0.6833,
+          0.7855
+        ]
+      },
+      "F": {
+        "beats": 387,
+        "from_one_patient": 0.9354,
+        "recall": 0.0563,
+        "recall_interval": [
+          0.0182,
+          0.3463
+        ],
+        "recall_seeds": [
+          0.0026,
+          0.1576
+        ],
+        "precision": 0.0056,
+        "precision_interval": [
+          0.0001,
+          0.0326
+        ],
+        "precision_seeds": [
+          0.0005,
+          0.0143
+        ],
+        "f1": 0.0102,
+        "f1_interval": [
+          0.0002,
+          0.0374
+        ],
+        "f1_seeds": [
+          0.0008,
+          0.0262
+        ]
+      }
+    },
+    "macro_f1": 0.5326,
+    "macro_f1_interval": [
+      0.4301,
+      0.5924
+    ],
+    "accuracy": 0.8467,
+    "accuracy_interval": [
+      0.7513,
+      0.927
+    ],
+    "confusion": [
+      [
+        36540,
+        1309,
+        1307,
+        3023
+      ],
+      [
+        711,
+        941,
+        126,
+        4
+      ],
+      [
+        111,
+        45,
+        2760,
+        286
+      ],
+      [
+        345,
+        2,
+        18,
+        22
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        86.6298,
+        3.1039,
+        3.0982,
+        7.168
+      ],
+      [
+        39.8765,
+        52.7946,
+        7.0819,
+        0.2469
+      ],
+      [
+        3.4614,
+        1.3933,
+        86.2168,
+        8.9285
+      ],
+      [
+        89.199,
+        0.4651,
+        4.7028,
+        5.6331
+      ]
+    ],
+    "seeds": 5,
+    "macro_f1_seeds": [
+      0.4959,
+      0.5714
+    ]
+  },
   "always_normal": {
     "beats": 49684,
     "patients": 22,

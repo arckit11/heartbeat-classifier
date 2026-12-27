@@ -1,0 +1,66 @@
+{
+  "worst": [
+    {
+      "record": "232",
+      "beats": 1780,
+      "s_beats": 1382,
+      "v_beats": 0,
+      "missed_s": 658.6,
+      "false_s": 1.4,
+      "missed_v": 0.0,
+      "false_v": 33.0,
+      "s_v_errors": 693.0,
+      "share_wrong": 0.3708
+    },
+    {
+      "record": "233",
+      "beats": 3077,
+      "s_beats": 7,
+      "v_beats": 830,
+      "missed_s": 6.8,
+      "false_s": 13.0,
+      "missed_v": 105.6,
+      "false_v": 538.4,
+      "s_v_errors": 663.8,
+      "share_wrong": 0.6233
+    },
+    {
+      "record": "214",
+      "beats": 2258,
+      "s_beats": 0,
+      "v_beats": 256,
+      "missed_s": 0.0,
+      "false_s": 52.0,
+      "missed_v": 31.8,
+      "false_v": 477.6,
+      "s_v_errors": 561.4,
+      "share_wrong": 0.7027
+    },
+    {
+      "record": "222",
+      "beats": 2481,
+      "s_beats": 209,
+      "v_beats": 0,
+      "missed_s": 79.6,
+      "false_s": 209.2,
+      "missed_v": 0.0,
+      "false_v": 227.6,
+      "s_v_errors": 516.4,
+      "share_wrong": 0.2127
+    },
+    {
+      "record": "219",
+      "beats": 2154,
+      "s_beats": 7,
+      "v_beats": 64,
+      "missed_s": 2.8,
+      "false_s": 358.2,
+      "missed_v": 2.2,
+      "false_v": 24.2,
+      "s_v_errors": 387.4,
+      "share_wrong": 0.2019
+    }
+  ],
+  "s_v_errors_all_records": 4186.0,
+  "s_v_errors_share_of_worst": 0.6742
+}

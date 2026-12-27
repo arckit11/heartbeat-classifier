@@ -1,0 +1,65 @@
+[
+  {
+    "target": "T1",
+    "measure": "V recall",
+    "goal": "at least 88%",
+    "measured": "86.3%",
+    "interval": [
+      "72.2%",
+      "94.6%"
+    ],
+    "met": false
+  },
+  {
+    "target": "T1",
+    "measure": "V precision",
+    "goal": "at least 88%",
+    "measured": "66.5%",
+    "interval": [
+      "45.1%",
+      "89.5%"
+    ],
+    "met": false
+  },
+  {
+    "target": "T2",
+    "measure": "S recall",
+    "goal": "at least 50%",
+    "measured": "53.9%",
+    "interval": [
+      "44.3%",
+      "69.6%"
+    ],
+    "met": true
+  },
+  {
+    "target": "T2",
+    "measure": "S precision",
+    "goal": "at least 40%",
+    "measured": "40.6%",
+    "interval": [
+      "7.2%",
+      "69.6%"
+    ],
+    "met": true
+  },
+  {
+    "target": "T3",
+    "measure": "Macro F1",
+    "goal": "above 0.60",
+    "measured": "0.534",
+    "interval": [
+      "0.438",
+      "0.591"
+    ],
+    "met": false
+  },
+  {
+    "target": "T4",
+    "measure": "M3 parameters",
+    "goal": "under 1,000,000",
+    "measured": "253,860",
+    "interval": [],
+    "met": true
+  }
+]

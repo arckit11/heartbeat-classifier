@@ -2,14 +2,19 @@
 
 Learning project. Not a medical device. Not for diagnosis.
 
-Written by `heartbeat evaluate e1`. Intervals are 95%, from 2,000 resamples of patients.
+Written by `heartbeat evaluate`.
 
 | Run | Recall N | Precision N | Recall S | Precision S | Recall V | Precision V | Recall F | Precision F | Macro F1 | Accuracy |
 |---|---|---|---|---|---|---|---|---|---|---|
 | M1 LightGBM, beats shuffled at random (WRONG: patients leak) | 99.9% | 99.5% | 90.2% | 97.6% | 98.1% | 98.3% | 69.0% | 90.8% | 0.925 | 99.3% |
 | M1 LightGBM, unseen patients (DS2) | 99.3% | 95.8% | 11.8% | 61.9% | 95.8% | 90.8% | 2.1% | 22.9% | 0.536 | 95.1% |
 | M1 LightGBM, DS2 without record 202 | 99.3% | 95.6% | 10.9% | 59.5% | 95.8% | 91.0% | 2.1% | 26.7% | 0.533 | 95.0% |
+| M3 CNN, beats shuffled at random (WRONG: patients leak) | 98.8% | 99.9% | 97.5% | 82.8% | 98.4% | 96.8% | 91.1% | 64.9% | 0.903 | 98.7% |
+| M3 CNN, unseen patients (DS2) | 86.9% | 97.1% | 53.9% | 40.6% | 86.3% | 66.5% | 5.9% | 0.6% | 0.534 | 85.0% |
+| M3 CNN, DS2 without record 202 | 86.6% | 96.9% | 52.8% | 40.8% | 86.2% | 66.5% | 5.6% | 0.6% | 0.533 | 84.7% |
 | M0 always answers normal, unseen patients (DS2) | 100.0% | 89.0% | 0.0% | undefined | 0.0% | undefined | 0.0% | undefined | 0.235 | 89.0% |
+
+![Recall by class, both splits](recall.png)
 
 ## M1 LightGBM, beats shuffled at random (WRONG: patients leak)
 
@@ -31,8 +36,6 @@ Macro F1: 0.925 (0.716 to 0.946). Accuracy: 99.3% (98.9% to 99.6%).
 | **V** | 35 (1.0%) | 8 (0.2%) | 3,437 (98.1%) | 23 (0.7%) |
 | **F** | 83 (21.6%) | 0 (0.0%) | 36 (9.4%) | 265 (69.0%) |
 
-In training, the most from one patient: N 4.0%, S 50.2%, V 14.2%, F 46.4%.
-
 ## M1 LightGBM, unseen patients (DS2)
 
 49,684 beats from 22 patients.
@@ -53,8 +56,6 @@ Macro F1: 0.536 (0.494 to 0.623). Accuracy: 95.1% (88.9% to 98.9%).
 | **V** | 109 (3.4%) | 21 (0.7%) | 3,085 (95.8%) | 5 (0.2%) |
 | **F** | 348 (89.7%) | 0 (0.0%) | 32 (8.2%) | 8 (2.1%) |
 
-In training, the most from one patient: N 7.0%, S 40.6%, V 26.2%, F 89.9%.
-
 ## M1 LightGBM, DS2 without record 202
 
 47,549 beats from 21 patients.
@@ -74,6 +75,102 @@ Macro F1: 0.533 (0.492 to 0.623). Accuracy: 95.0% (88.9% to 99.0%).
 | **S** | 1,472 (82.6%) | 195 (10.9%) | 108 (6.1%) | 7 (0.4%) |
 | **V** | 108 (3.4%) | 21 (0.7%) | 3,067 (95.8%) | 5 (0.2%) |
 | **F** | 347 (89.7%) | 0 (0.0%) | 32 (8.3%) | 8 (2.1%) |
+
+## M3 CNN, beats shuffled at random (WRONG: patients leak)
+
+49,684 beats from 43 patients.
+Average of 5 seeds. Intervals are for that average.
+
+| Class | Beats | Most from one patient | Recall | Precision | F1 |
+|---|---|---|---|---|---|
+| N | 44,405 | 4.2% | 98.8% (98.0% to 99.4%) | 99.9% (99.8% to 99.9%) | 99.3% (98.9% to 99.7%) |
+| S | 1,392 | 49.2% | 97.5% (92.7% to 98.8%) | 82.8% (60.9% to 92.6%) | 89.5% (73.9% to 95.4%) |
+| V | 3,503 | 14.1% | 98.4% (96.7% to 99.4%) | 96.8% (93.8% to 98.6%) | 97.6% (95.7% to 98.8%) |
+| F | 384 | 47.9% | 91.1% (47.0% to 93.7%) | 64.9% (31.6% to 84.4%) | 74.7% (37.8% to 87.9%) |
+
+Lowest to highest seed:
+
+| Class | Recall | Precision | F1 |
+|---|---|---|---|
+| N | 98.1% to 99.1% | 99.9% to 99.9% | 99.0% to 99.5% |
+| S | 97.0% to 98.0% | 82.0% to 84.1% | 88.9% to 90.3% |
+| V | 98.1% to 98.7% | 95.8% to 98.2% | 97.1% to 98.2% |
+| F | 88.0% to 94.5% | 41.4% to 81.5% | 57.6% to 84.8% |
+
+Macro F1 across seeds: 0.859 to 0.926.
+
+Macro F1: 0.903 (0.799 to 0.942). Accuracy: 98.7% (97.8% to 99.3%).
+
+| True \ predicted | N | S | V | F |
+|---|---|---|---|---|
+| **N** | 43,858 (98.8%) | 275 (0.6%) | 85 (0.2%) | 187 (0.4%) |
+| **S** | 22 (1.6%) | 1,357 (97.5%) | 13 (0.9%) | 0 (0.0%) |
+| **V** | 12 (0.3%) | 7 (0.2%) | 3,448 (98.4%) | 36 (1.0%) |
+| **F** | 16 (4.1%) | 0 (0.1%) | 18 (4.6%) | 350 (91.1%) |
+
+## M3 CNN, unseen patients (DS2)
+
+49,684 beats from 22 patients.
+Average of 5 seeds. Intervals are for that average.
+
+| Class | Beats | Most from one patient | Recall | Precision | F1 |
+|---|---|---|---|---|---|
+| N | 44,239 | 6.2% | 86.9% (76.1% to 95.5%) | 97.1% (92.9% to 99.8%) | 91.7% (85.0% to 96.5%) |
+| S | 1,837 | 75.2% | 53.9% (44.3% to 69.6%) | 40.6% (7.2% to 69.6%) | 46.1% (12.5% to 59.5%) |
+| V | 3,220 | 25.8% | 86.3% (72.2% to 94.6%) | 66.5% (45.1% to 89.5%) | 74.8% (57.1% to 89.3%) |
+| F | 388 | 93.3% | 5.9% (3.1% to 40.0%) | 0.6% (0.0% to 3.3%) | 1.1% (0.0% to 3.8%) |
+
+Lowest to highest seed:
+
+| Class | Recall | Precision | F1 |
+|---|---|---|---|
+| N | 84.8% to 87.7% | 96.1% to 97.9% | 90.9% to 92.1% |
+| S | 35.9% to 69.3% | 30.5% to 52.9% | 33.0% to 60.1% |
+| V | 81.6% to 91.2% | 54.7% to 72.4% | 68.4% to 78.6% |
+| F | 0.5% to 16.0% | 0.1% to 1.4% | 0.2% to 2.6% |
+
+Macro F1 across seeds: 0.497 to 0.571.
+
+Macro F1: 0.534 (0.438 to 0.591). Accuracy: 85.0% (75.5% to 93.2%).
+
+| True \ predicted | N | S | V | F |
+|---|---|---|---|---|
+| **N** | 38,461 (86.9%) | 1,394 (3.2%) | 1,309 (3.0%) | 3,074 (6.9%) |
+| **S** | 714 (38.9%) | 990 (53.9%) | 129 (7.0%) | 4 (0.2%) |
+| **V** | 112 (3.5%) | 45 (1.4%) | 2,778 (86.3%) | 286 (8.9%) |
+| **F** | 345 (89.0%) | 2 (0.5%) | 18 (4.7%) | 23 (5.9%) |
+
+## M3 CNN, DS2 without record 202
+
+47,549 beats from 21 patients.
+Average of 5 seeds. Intervals are for that average.
+
+| Class | Beats | Most from one patient | Recall | Precision | F1 |
+|---|---|---|---|---|---|
+| N | 42,179 | 6.5% | 86.6% (75.3% to 95.2%) | 96.9% (92.6% to 99.8%) | 91.5% (84.7% to 96.3%) |
+| S | 1,782 | 77.5% | 52.8% (35.6% to 63.8%) | 40.8% (5.5% to 71.2%) | 45.8% (9.8% to 59.6%) |
+| V | 3,201 | 25.9% | 86.2% (71.8% to 95.0%) | 66.5% (44.5% to 89.3%) | 74.7% (55.8% to 89.3%) |
+| F | 387 | 93.5% | 5.6% (1.8% to 34.6%) | 0.6% (0.0% to 3.3%) | 1.0% (0.0% to 3.7%) |
+
+Lowest to highest seed:
+
+| Class | Recall | Precision | F1 |
+|---|---|---|---|
+| N | 84.3% to 87.4% | 95.9% to 97.8% | 90.5% to 91.8% |
+| S | 34.2% to 68.7% | 31.4% to 54.2% | 32.8% to 60.6% |
+| V | 81.5% to 91.2% | 54.6% to 72.4% | 68.3% to 78.5% |
+| F | 0.3% to 15.8% | 0.1% to 1.4% | 0.1% to 2.6% |
+
+Macro F1 across seeds: 0.496 to 0.571.
+
+Macro F1: 0.533 (0.430 to 0.592). Accuracy: 84.7% (75.1% to 92.7%).
+
+| True \ predicted | N | S | V | F |
+|---|---|---|---|---|
+| **N** | 36,540 (86.6%) | 1,309 (3.1%) | 1,307 (3.1%) | 3,023 (7.2%) |
+| **S** | 711 (39.9%) | 941 (52.8%) | 126 (7.1%) | 4 (0.2%) |
+| **V** | 111 (3.5%) | 45 (1.4%) | 2,760 (86.2%) | 286 (8.9%) |
+| **F** | 345 (89.2%) | 2 (0.5%) | 18 (4.7%) | 22 (5.6%) |
 
 ## M0 always answers normal, unseen patients (DS2)
 

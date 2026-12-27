@@ -87,3 +87,21 @@ Fixed before DS2, INCART or SVDB were scored with these models:
 - E1 trains M3 on the random split with the settings chosen on patient folds, for the same epochs.
 - "Worst patients" in E5 are the DS2 records with the most missed and false S and V beats.
 - DS2 had already been scored once with M1 in Phase 2. M1 is unchanged.
+
+Seen after scoring (no model or setting was changed because of it). Tables: `reports/`.
+
+- Missed: V recall 86.3% and V precision 66.5% (both at least 88%), macro F1 0.534 (above 0.60).
+- M3 does not beat M1 on macro F1 (0.534 against 0.536). It finds far more S beats (53.9% against
+  11.8%) and raises many more false alarms. The two differ in model and in how rare classes are
+  treated, so this does not show which of those causes the difference.
+- F precision is 0.6%: about 3,074 normal beats are called F. Balanced sampling repeats F beats that
+  come almost entirely from one patient; that is the likely cause.
+- E2: M2 stopped after 5 epochs and finds only 64.9% of normal beats, so part of the gap to M3 may
+  be M2 training less, not the added context.
+- Seeds differ a lot on single patients: false V calls on record 233 run from 234 to 1,425. Seed 0,
+  fixed for the demo beforehand, is the highest there.
+- E4, M1 against the earlier estimate (recall / precision): INCART S 80.9 / 36.6 against
+  78.2 / 27.3, V 88.3 / 98.2 against 91.6 / 97.3. SVDB S 22.9 / 32.4 against 26.1 / 32.2,
+  V 88.3 / 60.8 against 90.7 / 62.5.
+- E5: in record 232, 1,382 of 1,780 beats are S, and about half are missed. The likely reason is
+  that context compares a beat with its neighbours, which here are mostly S beats too. Not tested.

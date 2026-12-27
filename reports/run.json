@@ -1,0 +1,16 @@
+{
+  "commit": "d65246cbc98c843129f6b29d43d8b43117431467",
+  "code_and_settings_committed": true,
+  "final": {
+    "method": "balanced",
+    "m2_epochs": 5,
+    "m3_epochs": 12
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
