@@ -8,7 +8,8 @@ Work in progress: see [PROGRESS.md](PROGRESS.md). The models are trained and tes
 full write-up are not done. Results: [targets met and missed](reports/targets.md),
 [random split against patient split](reports/e1/results.md),
 [does context help](reports/e2/results.md), [other hospitals](reports/e4/results.md),
-[where it fails](reports/e5/results.md).
+[where it fails](reports/e5/results.md),
+[a second round of changes](reports/v2/results.md), which did not improve the main result.
 
 ## Run it
 

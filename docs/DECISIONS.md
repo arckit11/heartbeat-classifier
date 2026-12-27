@@ -120,3 +120,15 @@ test numbers are less clean. Both versions stay in `reports/`.
 - M2 takes the winning settings. M1 takes the same kind of balancing, as weights per beat.
 - The test is DS2, INCART and SVDB. The random split (E1) is not repeated.
 - The winner is trained 5 times over, to show the spread.
+
+Seen after the run (tables: `reports/v2/`):
+
+- On the DS1 folds no variant beat version 1 by more than 0.0002 of macro F1. The rule picked
+  version 1's settings with three models averaged.
+- On DS2, version 2's CNN is no better: macro F1 0.532 against 0.534. The same targets are missed.
+  On INCART (0.600 against 0.579) and SVDB (0.515 against 0.506) it is slightly better.
+- LightGBM with balanced weights scored 0.600 on DS2, up from 0.536. On the DS1 folds the same change
+  made it worse (0.468 against 0.483). The DS1 folds would not have chosen it, so it is not adopted
+  on the strength of its test score.
+- Version 1 stays the headline result and the demo model. It was scored first, is one small model,
+  and version 2 does not beat it on DS2. No further rounds.

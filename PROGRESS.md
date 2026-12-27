@@ -57,3 +57,11 @@
 - **Missed targets:** V recall 86.3% and V precision 66.5% (goal 88%), macro F1 0.534 (goal
   above 0.60). Met: S recall 53.9%, S precision 40.6%, 253,860 parameters.
 - `make verify`: exit 0, 73 tests.
+
+## Round two (2026-12-27)
+
+- Compared 8 CNN variants on the DS1 folds, with the rule committed first: no real difference.
+- Scored version 2 on DS2, INCART and SVDB (the second look at the test sets). DS2 macro F1 0.532
+  against version 1's 0.534. See `reports/v2/`.
+- Version 1 stays the headline and the demo model.
+- `make verify`: exit 0, 80 tests.
