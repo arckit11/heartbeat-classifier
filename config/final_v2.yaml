@@ -1,0 +1,6 @@
+# Written by `heartbeat improve compare` from the DS1 folds.
+sampling: balanced
+stopping: epoch
+members: 3
+m2_epochs: 5
+m3_epochs: 12
