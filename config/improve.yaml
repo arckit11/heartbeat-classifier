@@ -1,0 +1,9 @@
+# Round two. Written after version 1 had been scored on the test sets, and fixed before any
+# round-two run. Every choice below is made on the DS1 folds.
+
+# "average" stopping: train every epoch and average the weights of this many last ones.
+average_last: 10
+# Size of the larger ensemble tried (models whose probabilities are averaged).
+members: 3
+# How many times the chosen model is trained for the test, to show the spread.
+repeats: 5

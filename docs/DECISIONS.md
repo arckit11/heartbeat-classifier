@@ -105,3 +105,18 @@ Seen after scoring (no model or setting was changed because of it). Tables: `rep
   V 88.3 / 60.8 against 90.7 / 62.5.
 - E5: in record 232, 1,382 of 1,780 beats are S, and about half are missed. The likely reason is
   that context compares a beat with its neighbours, which here are mostly S beats too. Not tested.
+
+## Round two (version 2)
+
+Fixed before any round-two run. Version 1 had already been scored on the test sets, so version 2's
+test numbers are less clean. Both versions stay in `reports/`.
+
+- One round only. No variant is added after seeing a result.
+- Sampling: balanced (version 1), or halfway (classes drawn by the square root of their size).
+- Stopping: the shared median epoch (version 1), or all 40 epochs with the last 10 sets of weights
+  averaged and batch-norm statistics measured again.
+- Models: one, or the average of three models' probabilities (761,580 parameters).
+- All 8 combinations are compared on the DS1 folds. The highest macro F1 wins.
+- M2 takes the winning settings. M1 takes the same kind of balancing, as weights per beat.
+- The test is DS2, INCART and SVDB. The random split (E1) is not repeated.
+- The winner is trained 5 times over, to show the spread.

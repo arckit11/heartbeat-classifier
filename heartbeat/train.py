@@ -17,8 +17,10 @@ from heartbeat.models.cnn import BeatNet
 from heartbeat.models.features import BeatSet
 from heartbeat.settings import CnnSettings
 
-# Three ways to treat rare classes.
+# Three ways to treat rare classes, compared in E3.
 METHODS = ("plain", "class_weights", "balanced")
+# Round two adds a gentler sampling, halfway between plain and balanced.
+ALL_METHODS = (*METHODS, "sqrt_balanced")
 
 
 @dataclass(frozen=True)
@@ -71,11 +73,16 @@ def class_weights(labels: Tensor) -> Tensor:
 
 
 def epoch_order(labels: Tensor, method: str) -> Tensor:
-    """Which beats, in what order. "balanced" draws every class equally often, with repeats."""
-    if method != "balanced":
+    """Which beats, in what order.
+
+    "balanced" draws every class equally often, with repeats. "sqrt_balanced" draws a class in
+    proportion to the square root of its size, so rare beats repeat less.
+    """
+    if method not in ("balanced", "sqrt_balanced"):
         return torch.randperm(len(labels), device=labels.device)
     counts = torch.bincount(labels, minlength=len(CLASS_NAMES)).float()
-    return torch.multinomial(1 / counts[labels], len(labels), replacement=True)
+    chance = 1 / counts[labels] if method == "balanced" else 1 / counts[labels].sqrt()
+    return torch.multinomial(chance, len(labels), replacement=True)
 
 
 def fit(
@@ -94,7 +101,7 @@ def fit(
     The learning rate falls along a cosine over settings.epochs. Passing a smaller `epochs`
     stops early on that same curve, which is how the final models repeat a cross-validation run.
     """
-    if method not in METHODS:
+    if method not in ALL_METHODS:
         raise ValueError(f"unknown method: {method}")
     torch.manual_seed(seed)
     torch.use_deterministic_algorithms(True)
@@ -131,6 +138,19 @@ def fit(
         if after_epoch is not None:
             after_epoch(epoch, model)
     return model
+
+
+@torch.no_grad()
+def probabilities(model: BeatNet, beats: BeatSet, device: torch.device) -> NDArray[np.float32]:
+    """The model's probability for each class, one row per beat."""
+    model.eval()
+    data = to_tensors(beats, device)
+    scores = [
+        model(data.beat[at], data.nearby[at], data.timing[at]).softmax(dim=1)
+        for at in torch.split(torch.arange(len(beats), device=device), 4096)
+    ]
+    result: NDArray[np.float32] = torch.cat(scores).cpu().numpy()
+    return result
 
 
 @torch.no_grad()

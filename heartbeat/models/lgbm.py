@@ -13,7 +13,21 @@ def feature_matrix(beats: BeatSet) -> NDArray[np.float32]:
     return np.hstack([beats.shape, beats.shape - beats.nearby, beats.timing])
 
 
-def train_lgbm(beats: BeatSet, settings: Settings) -> lightgbm.Booster:
+def rare_class_weights(labels: NDArray[np.int64], method: str) -> NDArray[np.float64] | None:
+    """The tree version of the CNN's sampling: a weight per beat instead of repeats."""
+    if method == "plain":
+        return None
+    if method not in ("balanced", "sqrt_balanced"):
+        raise ValueError(f"unknown method: {method}")
+    counts = np.bincount(labels, minlength=len(CLASS_NAMES))
+    weights = len(labels) / (len(CLASS_NAMES) * np.maximum(counts, 1))
+    if method == "sqrt_balanced":
+        weights = np.sqrt(weights)
+    result: NDArray[np.float64] = weights[labels]
+    return result
+
+
+def train_lgbm(beats: BeatSet, settings: Settings, method: str = "plain") -> lightgbm.Booster:
     params = {
         "objective": "multiclass",
         "num_class": len(CLASS_NAMES),
@@ -22,7 +36,8 @@ def train_lgbm(beats: BeatSet, settings: Settings) -> lightgbm.Booster:
         "force_row_wise": True,
         "verbosity": -1,
     }
-    data = lightgbm.Dataset(feature_matrix(beats), label=beats.labels)
+    weight = rare_class_weights(beats.labels, method)
+    data = lightgbm.Dataset(feature_matrix(beats), label=beats.labels, weight=weight)
     return lightgbm.train(params, data, num_boost_round=settings.trees)
 
 

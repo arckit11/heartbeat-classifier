@@ -8,14 +8,39 @@ from heartbeat.crossval import report as e3_report
 from heartbeat.crossval import run_cross_validation
 from heartbeat.data.download import download_database
 from heartbeat.data.plot import plot_ds1_beats
-from heartbeat.data.prepare import load_config, prepare
+from heartbeat.data.prepare import Config, load_config, prepare
 from heartbeat.experiments import write_reports
 from heartbeat.final import load_final, predict_test_sets, save_predictions, train_final
+from heartbeat.improve import (
+    evaluate_version_two,
+    load_choice,
+    load_round_two,
+    run_comparison,
+    train_version_two,
+)
 from heartbeat.settings import load_settings
 
 # Both stay out of Git.
 MODELS = Path("data/models")
 PREDICTIONS = Path("data/predictions")
+MODELS_TWO = Path("data/models_v2")
+PREDICTIONS_TWO = Path("data/predictions_v2")
+
+
+def improve_step(step: str, config: Config) -> None:
+    settings, round_two = load_settings(), load_round_two()
+    reports = config.report_dir.parent / "v2"
+    if step == "compare":
+        run_comparison(config, settings, round_two)
+        print((reports / "cv.md").read_text())
+    elif step == "final":
+        train_version_two(config, settings, round_two, load_choice(), MODELS_TWO)
+    else:
+        choice = load_choice()
+        evaluate_version_two(
+            config, settings, round_two, choice, MODELS_TWO, PREDICTIONS, PREDICTIONS_TWO
+        )
+        print((reports / "results.md").read_text())
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -26,6 +51,8 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser("evaluate", help="score the saved final models and write the reports")
     train = commands.add_parser("train", help="cross-validate on DS1, or train the final models")
     train.add_argument("stage", choices=["cv", "final"], help="cv chooses the settings; then final")
+    improve = commands.add_parser("improve", help="round two: compare on DS1, train, evaluate")
+    improve.add_argument("step", choices=["compare", "final", "evaluate"])
     args = parser.parse_args(argv)
 
     config = load_config()
@@ -44,6 +71,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         save_predictions(sets, PREDICTIONS)
         write_reports(config, settings, load_final(), sets)
         print((config.report_dir.parent / "targets.md").read_text())
+    elif args.command == "improve":
+        improve_step(args.step, config)
     else:
         report = prepare(config)
         for db, summary in report["databases"].items():

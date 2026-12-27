@@ -83,3 +83,11 @@ def test_augmentation_keeps_the_shape_and_can_be_turned_off() -> None:
 def test_unknown_method_is_refused() -> None:
     with pytest.raises(ValueError, match="unknown"):
         fit(random_beats(8), SETTINGS.cnn, "focal", 0, True, CPU)
+
+
+def test_halfway_balancing_sits_between_plain_and_balanced() -> None:
+    torch.manual_seed(0)
+    labels = torch.tensor([0] * 9000 + [1] * 1000)
+    drawn = torch.bincount(labels[epoch_order(labels, "sqrt_balanced")], minlength=4)
+    # Square roots are 94.9 and 31.6, so class 0 should be three quarters of the draws.
+    assert 7200 < drawn[0] < 7800 and drawn.sum() == 10_000
