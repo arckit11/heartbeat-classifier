@@ -10,6 +10,7 @@ dependencies = [
     "numpy>=2.5,<2.6",
     "onnx>=1.24,<1.25",
     "onnxruntime>=1.32,<1.33",
+    "onnxscript>=0.7,<0.8",
     "pandas>=3.1,<3.2",
     "pyyaml>=6,<7",
     "scikit-learn>=1.10,<1.11",
@@ -52,5 +53,5 @@ files = ["heartbeat", "scripts", "tests"]
 
 # Libraries that ship without type information.
 [[tool.mypy.overrides]]
-module = ["lightgbm.*", "scipy.*", "wfdb.*"]
+module = ["lightgbm.*", "onnx.*", "onnxruntime.*", "scipy.*", "wfdb.*"]
 ignore_missing_imports = true

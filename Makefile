@@ -1,4 +1,4 @@
-.PHONY: preflight test verify check-claims demo
+.PHONY: preflight test verify verify-web check-claims demo
 
 preflight:
 	@python3 scripts/preflight.py
@@ -12,9 +12,13 @@ verify:
 	uv run --locked mypy
 	uv run --locked pytest -q
 
-# The two targets below fail on purpose until their phase, so nothing looks done early.
-check-claims:
-	@echo "check-claims: not built yet (Phase 6)"; exit 1
+# The demo page. Needs Node and a browser: cd web && npx playwright install chromium
+verify-web:
+	cd web && npm ci && npm run build && npm test
 
 demo:
-	@echo "demo: not built yet (Phase 5)"; exit 1
+	cd web && npm ci && npm run build && npm run preview
+
+# Fails on purpose until its phase, so nothing looks done early.
+check-claims:
+	@echo "check-claims: not built yet (Phase 6)"; exit 1

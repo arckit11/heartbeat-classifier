@@ -12,3 +12,6 @@ __pycache__/
 .ruff_cache/
 node_modules/
 web/dist/
+web/screenshots/
+web/test-results/
+web/playwright-report/

@@ -132,3 +132,25 @@ Seen after the run (tables: `reports/v2/`):
   on the strength of its test score.
 - Version 1 stays the headline result and the demo model. It was scored first, is one small model,
   and version 2 does not beat it on DS2. No further rounds.
+
+## Phase 5
+
+- The demo uses version 1, seed 0, as fixed in Phase 4. Its table shows the average of 5 seeds, so
+  the clips can be better or worse than the table.
+- Clips are picked by rules written in `heartbeat/export.py`, not by hand. In two of the five
+  ("Where the model fails" and "A noisy trace") the model gets most beats wrong. They stay.
+- S clip: S beats must be fewer than half, so there are normal beats to compare them with. Without
+  this the rule picks a stretch of record 234 with 47 S beats and 9 normal ones.
+- Beat positions come from the dataset. The nearby average and timing are worked out beforehand from
+  the whole recording, because they need beats outside the half minute. The model itself runs in the
+  browser.
+- The 5 MB limit is counted as the compressed (gzip) download. Unpacked, the site is about 13.5 MB,
+  mostly ONNX Runtime. This relies on GitHub Pages compressing `.wasm` files: not checked until the
+  page is live.
+- ONNX Runtime Web is held at 1.22.0. Newer versions have a larger `.wasm` file and go over 5 MB.
+- Storing the weights in half precision would save more, but answers moved by up to 0.003, over the
+  0.001 limit. Not used.
+- The shape-only model is downloaded only when the switch is used.
+- Heights are scaled per recording, so the paper's squares measure time, not millivolts. The page
+  says so.
+- Browser tests are `make verify-web`, apart from `make verify`, so the Python checks need no Node.

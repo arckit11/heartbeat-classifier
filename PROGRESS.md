@@ -7,7 +7,7 @@
 | 2 | Baselines | DONE |
 | 3 | CNN | DONE |
 | 4 | Final test | DONE |
-| 5 | Demo | TODO |
+| 5 | Demo | DONE |
 | 6 | Write-up | TODO |
 
 ## Phase 0 (2026-12-27)
@@ -65,3 +65,17 @@
   against version 1's 0.534. See `reports/v2/`.
 - Version 1 stays the headline and the demo model.
 - `make verify`: exit 0, 80 tests.
+
+## Phase 5 (2026-12-27)
+
+- M2 and M3 exported to ONNX. On 1,000 DS2 beats the largest difference from PyTorch is under
+  0.00001 (limit 0.001): `reports/onnx/agreement.json`.
+- One page in `web/`: five half-minute clips from DS2, the model running in the browser, a switch
+  between shape only and shape with timing.
+- Playwright at 375 and 1440 px opens each clip, clicks a beat, flips the switch, and checks every
+  score in the browser against ONNX Runtime in Python. Also: keyboard use, mistakes marked by more
+  than colour, no sideways scrolling, under 5 MB compressed.
+- Looked at the screenshots at both widths. Fixed: the page jumped away from the trace on every
+  click (now a bar stays in view), uneven labels, cramped spacing, footer width.
+- `make verify`: exit 0, 88 tests. `make verify-web`: exit 0, 20 tests.
+- Not done: the page is not published. That needs a push, and Pages switched on in the repository.

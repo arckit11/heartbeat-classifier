@@ -10,6 +10,7 @@ from heartbeat.data.download import download_database
 from heartbeat.data.plot import plot_ds1_beats
 from heartbeat.data.prepare import Config, load_config, prepare
 from heartbeat.experiments import write_reports
+from heartbeat.export import export_demo
 from heartbeat.final import load_final, predict_test_sets, save_predictions, train_final
 from heartbeat.improve import (
     evaluate_version_two,
@@ -53,6 +54,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     train.add_argument("stage", choices=["cv", "final"], help="cv chooses the settings; then final")
     improve = commands.add_parser("improve", help="round two: compare on DS1, train, evaluate")
     improve.add_argument("step", choices=["compare", "final", "evaluate"])
+    commands.add_parser("export", help="export the models to ONNX and write the demo clips")
     args = parser.parse_args(argv)
 
     config = load_config()
@@ -71,6 +73,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         save_predictions(sets, PREDICTIONS)
         write_reports(config, settings, load_final(), sets)
         print((config.report_dir.parent / "targets.md").read_text())
+    elif args.command == "export":
+        print(export_demo(config, load_settings(), MODELS, Path("web")))
     elif args.command == "improve":
         improve_step(args.step, config)
     else:

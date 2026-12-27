@@ -16,5 +16,11 @@ Pollard T, Moody BE, Lehman L, Gow B, Fernandes C, Xie C, Johnson A, Mark RG, He
 PhysioNet as a global platform for biomedical research. Nature Health, 2026.
 https://doi.org/10.1038/s44360-026-00096-z
 
-The recordings are not stored in this repository. `heartbeat download` fetches them.
+The full recordings are not stored in this repository. `heartbeat download` fetches them.
 `reports/data/beats_ds1.png` plots 80 short extracts from `mitdb`.
+
+## The demo page
+
+- `web/public/clips/` holds five half-minute extracts from `mitdb`, filtered and resampled, under the
+  same licence. The page credits the source.
+- The page includes [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 (MIT licence).
