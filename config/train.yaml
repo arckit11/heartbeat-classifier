@@ -11,3 +11,28 @@ lightgbm:
 bootstrap:
   replicates: 2000
   level: 0.95
+
+cnn:
+  epochs: 40
+  batch_size: 512
+  learning_rate: 0.001
+  weight_decay: 0.01
+  dropout: 0.2
+  # Applied to training beats only. Heights are in median beat heights, shift in samples.
+  augment:
+    noise: 0.03    # standard deviation of added noise, at most
+    wander: 0.1    # height of a slow wave added under the beat, at most
+    scale: 0.2     # beat height is multiplied by 1 +/- this
+    shift: 4       # samples (31 ms) either way
+
+# Each cross-validation run is repeated with these seeds.
+cv_seeds: [0, 1, 2]
+
+# Five folds of DS1 by patient, chosen by hand so each has S and F beats to be scored on.
+# Record 208 holds 372 of the 414 F beats, so the fold that holds it out learns F from 42.
+folds:
+  - ["208", "220", "115", "230"]                 # S 96,  F 372
+  - ["209", "205", "106", "101"]                 # S 389, F 11
+  - ["201", "124", "119", "112", "122"]          # S 161, F 7
+  - ["207", "114", "203", "116", "108"]          # S 126, F 7
+  - ["223", "118", "109", "215"]                 # S 172, F 17

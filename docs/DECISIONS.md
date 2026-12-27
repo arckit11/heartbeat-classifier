@@ -51,3 +51,18 @@ is close (11.8% against 12.7%), though S precision is higher (61.9% against 41.5
 - The likely cause is that the earlier run's features were defined a little differently. They were
   not recorded. This is not proven: trying variants against DS2 would be tuning on the test set.
 - The 95% interval for macro F1 (0.494 to 0.623) includes 0.58.
+
+## Phase 3
+
+Fixed before cross-validation was run:
+
+- Each residual block halves the length. The first convolution is 15 samples wide. The timing
+  inputs are standardised with the training beats' mean and spread, saved inside the model.
+- Augmentation: noise and a slow wave on the beat only; height (up to 20%) and position (up to
+  4 samples) on the beat and the nearby average together.
+- Five folds by patient, listed in `config/train.yaml`. Three seeds for every method and fold.
+- All 40 epochs are run, and each fold's best epoch is the one with the highest macro F1.
+- The method chosen is the one with the highest macro F1 over all held-out DS1 beats, scored at
+  one shared epoch: the median of the best epochs. This avoids each fold picking its own lucky
+  epoch, and matches how the final models are trained.
+- Final models follow the same 40-epoch learning-rate curve and stop at the shared epoch.

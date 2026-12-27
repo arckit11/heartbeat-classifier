@@ -3,6 +3,8 @@
 import argparse
 from collections.abc import Sequence
 
+from heartbeat.crossval import report as e3_report
+from heartbeat.crossval import run_cross_validation
 from heartbeat.data.download import download_database
 from heartbeat.data.plot import plot_ds1_beats
 from heartbeat.data.prepare import load_config, prepare
@@ -17,6 +19,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser("prepare", help="clean the signals, count the beats and plot a sample")
     evaluate = commands.add_parser("evaluate", help="run an experiment and write its report")
     evaluate.add_argument("experiment", choices=["e1"])
+    commands.add_parser("train", help="cross-validate the CNN on DS1 and choose its settings")
     args = parser.parse_args(argv)
 
     config = load_config()
@@ -24,6 +27,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         for db in config.databases:
             records = download_database(db, config.raw_dir)
             print(f"{db}: {len(records)} records, checksums OK")
+    elif args.command == "train":
+        settings = load_settings()
+        print(e3_report(run_cross_validation(config, settings), settings))
     elif args.command == "evaluate":
         print(side_by_side(run_e1(config, load_settings())))
     else:
