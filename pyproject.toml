@@ -52,5 +52,5 @@ files = ["heartbeat", "scripts", "tests"]
 
 # Libraries that ship without type information.
 [[tool.mypy.overrides]]
-module = ["scipy.*", "wfdb.*"]
+module = ["lightgbm.*", "scipy.*", "wfdb.*"]
 ignore_missing_imports = true

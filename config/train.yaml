@@ -1,0 +1,13 @@
+# Settings for models and scoring. Fixed before the test patients are scored.
+seed: 0
+
+# Beats (and gaps between beats) used on each side of a beat for its local averages.
+neighbours: 8
+
+lightgbm:
+  trees: 120
+  # Everything else is LightGBM's default: nothing was tuned.
+
+bootstrap:
+  replicates: 2000
+  level: 0.95
