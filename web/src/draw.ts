@@ -1,14 +1,8 @@
 import { CLASSES, type Clip } from "./data";
+import { element, svg } from "./dom";
 
-const SVG = "http://www.w3.org/2000/svg";
 const TRACE_HEIGHT = 96;
 const BUTTON_WIDTH = 24;
-
-export function svg(tag: string, attributes: Record<string, string | number>): SVGElement {
-  const node = document.createElementNS(SVG, tag);
-  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
-  return node;
-}
 
 export function answer(scores: number[]): string {
   return CLASSES[scores.indexOf(Math.max(...scores))]!;
@@ -46,20 +40,19 @@ function beatButton(clip: Clip, scores: number[][], i: number, left: number): HT
     "aria-label",
     `Beat ${i + 1} at ${seconds} seconds. Model: ${said}. True class: ${beat.true}.${wrong ? " Mistake." : ""}`,
   );
-  for (const [kind, text] of [["said", said], ["truth", beat.true], ["cross", wrong ? "✕" : ""]] as const) {
-    const span = document.createElement("span");
-    span.className = kind;
-    span.textContent = text;
-    button.append(span);
-  }
+  button.append(element("span", said, "said"), element("span", beat.true, "truth"), element("span", wrong ? "✕" : "", "cross"));
   return button;
+}
+
+function secondsPerRow(width: number): number {
+  return Math.max(2, Math.floor(width / (width < 600 ? 85 : 110)));
 }
 
 /** The clip as rows, like a printed rhythm strip, with a button under every beat. */
 export function drawTrace(container: HTMLElement, clip: Clip, scores: number[][]): void {
   const width = container.clientWidth;
   const seconds = clip.shown_samples / clip.fs;
-  const perRow = Math.max(2, Math.floor(width / (width < 600 ? 85 : 110)));
+  const perRow = secondsPerRow(width);
   const pxPerSecond = width / perRow;
   const shown = clip.signal.slice(clip.before, clip.before + clip.shown_samples);
   const low = Math.min(-1, ...shown);
@@ -78,8 +71,7 @@ export function drawTrace(container: HTMLElement, clip: Clip, scores: number[][]
     picture.append(svg("rect", { width: length, height: TRACE_HEIGHT, fill: `url(#paper${row})`, class: "paper" }));
     picture.append(svg("path", { d: path(shown.slice(first, last + 1), x, y), class: "trace" }));
 
-    const marks = document.createElement("div");
-    marks.className = "marks";
+    const marks = element("div", "", "marks");
     clip.beats.forEach((beat, i) => {
       const at = beat.at - clip.before;
       if (at < first || at >= last) return;
@@ -87,11 +79,66 @@ export function drawTrace(container: HTMLElement, clip: Clip, scores: number[][]
       marks.append(beatButton(clip, scores, i, left));
     });
 
-    const block = document.createElement("div");
-    block.className = "row";
-    block.append(picture, marks);
+    const ahead = element("div", "", "ahead");
+    const head = element("div", "", "head");
+    ahead.hidden = head.hidden = true;
+    const block = element("div", "", "row");
+    block.append(picture, marks, ahead, head);
     container.append(block);
   }
+}
+
+/** Fade everything after `seconds` and put the line there. null shows the whole clip.
+ *  Returns the row the line is in. */
+export function showProgress(container: HTMLElement, seconds: number | null): HTMLElement | undefined {
+  const width = container.clientWidth;
+  const perRow = secondsPerRow(width);
+  let current: HTMLElement | undefined;
+  container.querySelectorAll<HTMLElement>(".row").forEach((row, i) => {
+    const ahead = row.querySelector<HTMLElement>(".ahead")!;
+    const head = row.querySelector<HTMLElement>(".head")!;
+    const inRow = seconds === null ? perRow : seconds - i * perRow;
+    ahead.hidden = inRow >= perRow;
+    head.hidden = inRow < 0 || inRow >= perRow;
+    const x = `${(Math.max(inRow, 0) / perRow) * width}px`;
+    ahead.style.left = x;
+    head.style.left = x;
+    if (!head.hidden) current = row;
+  });
+  return current;
+}
+
+/** The first seconds of a clip, for its card. */
+export function drawPreview(clip: Clip): SVGElement {
+  const values = clip.signal.slice(clip.before, clip.before + 5 * clip.fs);
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const picture = svg("svg", { viewBox: "0 0 200 44", preserveAspectRatio: "none", "aria-hidden": "true" });
+  const line = path(values, (i) => (i / (values.length - 1)) * 200, (v) => 3 + ((high - v) / (high - low)) * 38);
+  picture.append(svg("path", { d: line, class: "trace", "vector-effect": "non-scaling-stroke" }));
+  return picture;
+}
+
+/** Three beats on a line, with a dashed mark where this one would be if it kept the usual gap. */
+export function drawTiming(gapBefore: number, gapAfter: number, usual: number): SVGElement {
+  const total = Math.max(gapBefore + gapAfter, usual * 1.1);
+  const x = (seconds: number) => 8 + (seconds / total) * 304;
+  const picture = svg("svg", { viewBox: "0 0 320 76", class: "timing", "aria-hidden": "true" });
+  const mark = (at: number, className: string) => svg("path", { d: `M${x(at)} 22V54`, class: className });
+  const [from, to] = [Math.min(gapBefore, usual), Math.max(gapBefore, usual)];
+  picture.append(
+    svg("path", { d: "M8 38H312", class: "axis" }),
+    svg("rect", { x: x(from), y: 28, width: x(to) - x(from), height: 20, class: "off" }),
+    mark(0, "tick"),
+    mark(gapBefore + gapAfter, "tick"),
+    mark(usual, "usual"),
+    mark(gapBefore, "this"),
+    svg("text", { x: 4, y: 14 }, "previous"),
+    svg("text", { x: x(usual), y: 14, "text-anchor": "middle" }, "expected"),
+    svg("text", { x: x(gapBefore), y: 70, "text-anchor": "middle" }, "this beat"),
+    svg("text", { x: x(gapBefore + gapAfter) + 4, y: 70, "text-anchor": "end" }, "next"),
+  );
+  return picture;
 }
 
 /** One beat against the average of the beats around it. */

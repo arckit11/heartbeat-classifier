@@ -12,6 +12,9 @@ const clips = read("../public/clips/index.json") as { id: string; title: string 
 const ready = (page: Page, clip: string, model: string) =>
   expect(page.locator(`main[data-ready="${clip}:${model}"]`)).toBeVisible({ timeout: 30_000 });
 
+const card = (page: Page, id: string) =>
+  page.getByRole("radio", { name: new RegExp(`^${clips.find((c) => c.id === id)!.title}`) });
+
 async function scoresOnPage(page: Page): Promise<number[][]> {
   return page.locator(".beat").evaluateAll((buttons) =>
     buttons.map((b) => JSON.parse((b as HTMLElement).dataset["scores"]!) as number[]),
@@ -41,7 +44,7 @@ test.afterEach(async ({ page }) => {
 
 for (const clip of clips) {
   test(`${clip.id}: opens, shows a clicked beat, and switches model`, async ({ page }, info) => {
-    await page.getByRole("combobox", { name: "Clip" }).selectOption(clip.id);
+    await card(page, clip.id).check();
     await ready(page, clip.id, "m3");
     expectClose(await scoresOnPage(page), expected[clip.id]!.m3);
 
@@ -64,7 +67,7 @@ for (const clip of clips) {
 }
 
 test("every mistake is marked by more than colour", async ({ page }) => {
-  await page.getByRole("combobox", { name: "Clip" }).selectOption("mistakes");
+  await card(page, "mistakes").check();
   await ready(page, "mistakes", "m3");
   const wrong = page.locator(".beat.wrong");
   expect(await wrong.count()).toBeGreaterThan(0);
@@ -88,16 +91,97 @@ test("beats can be reached and chosen by keyboard", async ({ page }) => {
   await expect(page.locator(".beat:focus")).toHaveCount(0);
 });
 
-test("a clicked beat's result is on screen without scrolling", async ({ page }) => {
+test("a clicked beat's result is on screen without scrolling", async ({ page }, info) => {
   await page.locator('.beat[data-beat="2"]').click();
   const before = await page.evaluate(() => window.scrollY);
   await page.locator('.beat[data-beat="3"]').click();
+  // Wide screens show the panel beside the trace, narrow ones a bar at the bottom.
+  const wide = info.project.name === "desktop";
+  const result = page.locator(wide ? "#detail .verdict" : "#picked");
   await expect(page.locator("#picked")).toContainText("Beat 4: model");
-  await expect(page.locator("#picked")).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("#detail h2")).toContainText("Beat 4 of");
+  await expect(result).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  if (wide) return;
 
   await page.getByRole("link", { name: "See details" }).click();
   await expect(page.locator("#detail h2")).toBeInViewport();
+});
+
+test("play reveals the clip beat by beat, pauses, and ends on the full score", async ({ page }) => {
+  await card(page, "supraventricular").check();
+  await ready(page, "supraventricular", "m3");
+  const full = await page.locator("#right").textContent();
+  const beats = expected["supraventricular"]!.m3.length;
+
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.locator(".head:visible")).toHaveCount(1);
+  // Part of the way: some beats counted, not all.
+  await expect(page.locator("#of")).toHaveText(/^of [1-9]\d* right$/);
+  await page.getByRole("button", { name: "Pause" }).click();
+  await expect(page.locator("#summary")).toBeHidden(); // no final score yet
+  const paused = await page.locator("#of").textContent();
+  expect(Number(paused!.split(" ")[1])).toBeLessThan(beats);
+  await page.waitForTimeout(400);
+  await expect(page.locator("#of")).toHaveText(paused!);
+
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.locator("#of")).toHaveText(`of ${beats} right`, { timeout: 15_000 });
+  await expect(page.locator(".head:visible")).toHaveCount(0);
+  await expect(page.locator("#right")).toHaveText(full!);
+  await expect(page.locator("#summary")).toBeVisible();
+});
+
+test("the reader can scroll away while it plays", async ({ page }) => {
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.locator(".head:visible")).toHaveCount(1);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const away = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(150); // several frames, less than a row
+  expect(await page.evaluate(() => window.scrollY)).toBe(away);
+});
+
+test("choosing a beat while playing stops and shows the whole clip", async ({ page }) => {
+  await page.getByRole("button", { name: "Play" }).click();
+  await expect(page.locator(".head:visible")).toHaveCount(1);
+  await page.locator('.beat[data-beat="1"]').click();
+  await expect(page.locator(".head:visible")).toHaveCount(0);
+  await expect(page.locator("#detail h2")).toContainText("Beat 2 of");
+});
+
+test("next mistake visits only mistakes, and is off when there are none", async ({ page }) => {
+  const next = page.getByRole("button", { name: "Next mistake" });
+  await card(page, "ventricular").check();
+  await ready(page, "ventricular", "m3");
+  await expect(next).toBeDisabled();
+  await card(page, "supraventricular").check();
+  await ready(page, "supraventricular", "m3");
+  const wrong = await page.locator(".beat.wrong").count();
+  const seen = new Set<string>();
+  for (let k = 0; k < wrong; k++) {
+    await next.click();
+    await expect(page.locator('.beat[aria-pressed="true"]')).toHaveClass(/wrong/);
+    seen.add((await page.locator("#detail h2").textContent())!);
+  }
+  expect(seen.size).toBe(wrong);
+});
+
+test("the address opens the same clip and model, and bad ones fall back", async ({ page }) => {
+  await page.goto("/?clip=noisy&model=m2");
+  await ready(page, "noisy", "m2");
+  await expect(card(page, "noisy")).toBeChecked();
+  await expect(page.getByLabel("Shape only")).toBeChecked();
+  await page.goto("/?clip=nothing&model=nothing");
+  await ready(page, clips[0]!.id, "m3");
+});
+
+test("the theme switches and is remembered", async ({ page }, info) => {
+  await page.getByRole("button", { name: "Switch to the night theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+  await page.goto("/?clip=supraventricular");
+  await ready(page, "supraventricular", "m3");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "night");
+  await page.screenshot({ path: `screenshots/${info.project.name}-night.png`, fullPage: true });
 });
 
 test("the page fits the screen and takes no uploads", async ({ page }) => {

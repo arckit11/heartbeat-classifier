@@ -1,5 +1,5 @@
 name: ci
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 permissions:
   contents: read
@@ -23,15 +23,15 @@ jobs:
         working-directory: web
       - run: make verify-web
       - uses: actions/upload-pages-artifact@v5
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: web/dist
 
   # Publishes the page, only from main and only when everything above passed.
-  # Needs Settings > Pages > Source: GitHub Actions.
+  # Skipped until Pages is on (Settings > Pages > Source: GitHub Actions).
   deploy:
     needs: [verify, web]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.event.repository.has_pages
     runs-on: ubuntu-latest
     permissions:
       pages: write

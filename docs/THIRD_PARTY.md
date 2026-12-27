@@ -23,4 +23,6 @@ The full recordings are not stored in this repository. `heartbeat download` fetc
 
 - `web/public/clips/` holds five half-minute extracts from `mitdb`, filtered and resampled, under the
   same licence. The page credits the source.
-- The page includes [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 (MIT licence).
+- The page includes [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.22.0 (MIT licence)
+  and the [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) typeface (SIL Open Font
+  License 1.1, text in `web/public/schibsted-grotesk-LICENSE.txt`).

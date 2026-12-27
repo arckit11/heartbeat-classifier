@@ -6,6 +6,14 @@ export const CLASS_MEANING: Record<string, string> = {
   F: "mix of normal and V",
 };
 
+/** For tight spots. */
+export const CLASS_SHORT: Record<string, string> = {
+  N: "normal",
+  S: "early, upper",
+  V: "early, lower",
+  F: "mix",
+};
+
 export type ModelName = "m2" | "m3";
 export const MODEL_TITLE: Record<ModelName, string> = {
   m2: "Shape only",

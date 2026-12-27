@@ -1,121 +1,78 @@
 import "./style.css";
-import {
-  CLASSES,
-  CLASS_MEANING,
-  MODEL_TITLE,
-  TIMING,
-  loadJson,
-  type Clip,
-  type ClipEntry,
-  type ModelName,
-  type Results,
-} from "./data";
-import { answer, drawShape, drawTrace } from "./draw";
+import { CLASSES, MODEL_TITLE, loadJson, type Clip, type ClipEntry, type ModelName } from "./data";
+import { showDetail } from "./detail";
+import { element } from "./dom";
+import { answer, drawPreview, drawTrace, showProgress } from "./draw";
 import { classify } from "./model";
+import { makePlayer } from "./player";
+import { showResults } from "./results";
+import { startTheme } from "./theme";
 
-const main = document.querySelector<HTMLElement>("#main")!;
-const select = document.querySelector<HTMLSelectElement>("#clip")!;
-const why = document.querySelector<HTMLElement>("#why")!;
-const summary = document.querySelector<HTMLElement>("#summary")!;
-const trace = document.querySelector<HTMLElement>("#trace")!;
-const picked = document.querySelector<HTMLElement>("#picked")!;
-const detail = document.querySelector<HTMLElement>("#detail")!;
+const get = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+const main = get("main");
+const cards = get("clips");
+const why = get("why");
+const right = get("right");
+const outOf = get("of");
+const summary = get("summary");
+const compare = get("compare");
+const playButton = get<HTMLButtonElement>("play");
+const nextButton = get<HTMLButtonElement>("next");
+const trace = get("trace");
+const picked = get("picked");
+const detail = get("detail");
 
-const clips = new Map<string, Clip>();
+const clips = new Map<string, Promise<Clip>>();
+const known = new Map<string, number[][]>(); // scores by "clip:model"
 let clip: Clip;
+let clipId = "";
 let model: ModelName = "m3";
 let scores: number[][] = [];
 let selected = 0;
+let played: number | null = null; // seconds reached while playing, null when all is shown
 let request = 0;
+let playedRow: HTMLElement | undefined;
 
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = ""): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  return node;
+const isRight = (i: number, from = scores) => answer(from[i]!) === clip.beats[i]!.true;
+const secondsOf = (i: number) => (clip.beats[i]!.at - clip.before) / clip.fs;
+const checked = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
+
+function loadClip(id: string): Promise<Clip> {
+  let found = clips.get(id);
+  if (!found) {
+    found = loadJson<Clip>(`clips/${id}.json`);
+    found.catch(() => clips.delete(id)); // try again next time
+    clips.set(id, found);
+  }
+  return found;
 }
-
-const percent = (value: number) => `${(100 * value).toFixed(1)}%`;
 
 function describeSummary(): string {
-  const right = clip.beats.filter((b, i) => answer(scores[i]!) === b.true).length;
+  const all = clip.beats.map((_, i) => i);
   const found = CLASSES.slice(1)
     .map((name) => {
-      const of = clip.beats.filter((b) => b.true === name).length;
-      const got = clip.beats.filter((b, i) => b.true === name && answer(scores[i]!) === name).length;
-      return of ? ` ${name} beats found: ${got} of ${of}.` : "";
+      const of = all.filter((i) => clip.beats[i]!.true === name);
+      return of.length ? ` ${name} beats found: ${of.filter((i) => isRight(i)).length} of ${of.length}.` : "";
     })
     .join("");
-  const falseAlarms = clip.beats.filter((b, i) => b.true === "N" && answer(scores[i]!) !== "N").length;
-  return `${MODEL_TITLE[model]}: ${right} of ${clip.beats.length} beats right.${found} Normal beats called something else: ${falseAlarms}.`;
+  const falseAlarms = all.filter((i) => clip.beats[i]!.true === "N" && !isRight(i)).length;
+  const good = all.filter((i) => isRight(i)).length;
+  return `${MODEL_TITLE[model]}: ${good} of ${all.length} beats right.${found} Normal beats called something else: ${falseAlarms}.`;
 }
 
-function describeTiming(timing: number[]): string {
-  const early = Math.round(100 * (1 - timing[TIMING.beforeVsLocal]!));
-  const verdict = Math.abs(early) < 5 ? "about on time" : early > 0 ? `${early}% early` : `${-early}% late`;
-  return (
-    `It came ${timing[TIMING.gapBefore]!.toFixed(2)} s after the previous beat. Around here the gap ` +
-    `averages ${timing[TIMING.localGap]!.toFixed(2)} s, so it was ${verdict}. ` +
-    `The next beat followed ${timing[TIMING.gapAfter]!.toFixed(2)} s later.`
-  );
+/** The big number: beats right, among those the line has reached. */
+function showScore(): void {
+  const reached = clip.beats.map((_, i) => i).filter((i) => played === null || secondsOf(i) <= played);
+  right.textContent = String(reached.filter((i) => isRight(i)).length);
+  outOf.textContent = `of ${reached.length} right`;
 }
 
-function showDetail(): void {
-  const beat = clip.beats[selected]!;
-  const said = answer(scores[selected]!);
-  const seconds = ((beat.at - clip.before) / clip.fs).toFixed(1);
-  const title = element("h2", `Beat ${selected + 1} of ${clip.beats.length}, ${seconds} s into the clip`);
-  title.id = "detail-title";
-  const verdict = element(
-    "p",
-    `Model says ${said} (${CLASS_MEANING[said]}). True class ${beat.true} (${CLASS_MEANING[beat.true]}). ` +
-      (said === beat.true ? "Correct." : "✕ Mistake."),
-  );
-  verdict.className = said === beat.true ? "" : "mistake";
-
-  const bars = element("div");
-  bars.className = "scores";
-  CLASSES.forEach((name, k) => {
-    const value = scores[selected]![k]!;
-    const bar = element("span");
-    bar.className = "bar";
-    bar.style.width = percent(value);
-    const holder = element("span");
-    holder.className = "holder";
-    holder.append(bar);
-    bars.append(element("span", `${name} ${CLASS_MEANING[name]}`), holder, element("span", percent(value)));
-  });
-
-  const scoreBlock = element("div");
-  scoreBlock.append(element("h3", "Class scores"), bars);
-
-  const window = clip.signal.slice(beat.at - clip.before, beat.at + clip.after);
-  const shapeBlock = element("div");
-  const key = element("p", "Solid: this beat. Dashed: average of nearby beats.");
-  key.className = "note";
-  shapeBlock.append(element("h3", "Shape"), drawShape(window, beat.nearby, clip.fs, clip.before), key);
-
-  const grid = element("div");
-  grid.className = "columns";
-  grid.append(scoreBlock, shapeBlock);
-
-  const timingBlock = element("div");
-  timingBlock.append(element("h3", "Timing"), element("p", describeTiming(beat.timing)));
-  if (model === "m2") {
-    const unseen = element(
-      "p",
-      "The shape-only model is given neither the nearby average nor the timing. They are shown for you.",
-    );
-    unseen.className = "note";
-    timingBlock.append(unseen);
-  }
-  detail.replaceChildren(title, verdict, grid, timingBlock);
-
-  // A short version that stays on screen, because the details can be far below the beat.
-  const short = picked.querySelector("span")!;
-  short.textContent =
-    `Beat ${selected + 1}: model ${said}, true ${beat.true}. ` + (said === beat.true ? "Correct." : "✕ Mistake.");
-  short.className = verdict.className;
-  picked.hidden = false;
+function showComparison(): void {
+  const other: ModelName = model === "m3" ? "m2" : "m3";
+  const theirs = known.get(`${clipId}:${other}`);
+  compare.textContent = theirs
+    ? `On the same clip, "${MODEL_TITLE[other]}" gets ${clip.beats.filter((_, i) => isRight(i, theirs)).length} right.`
+    : "Switch what the model sees to compare.";
 }
 
 /** Select a beat. One beat at a time is in the Tab order; arrow keys move it. */
@@ -126,35 +83,104 @@ function choose(index: number): void {
     button.tabIndex = chosen ? 0 : -1;
     button.setAttribute("aria-pressed", String(chosen));
   }
-  showDetail();
+  showDetail(detail, clip, scores[index]!, index, model);
+
+  const short = picked.querySelector("span")!;
+  short.textContent =
+    `Beat ${index + 1}: model ${answer(scores[index]!)}, true ${clip.beats[index]!.true}. ` +
+    (isRight(index) ? "Correct." : "✕ Mistake.");
+  short.className = isRight(index) ? "" : "mistake";
+  picked.hidden = false;
 }
 
 function render(): void {
   drawTrace(trace, clip, scores);
+  showProgress(trace, played);
   summary.textContent = describeSummary();
+  nextButton.disabled = clip.beats.every((_, i) => isRight(i));
+  showScore();
+  showComparison();
   choose(selected);
 }
 
+function showPlaying(): void {
+  playButton.classList.toggle("playing", player.playing);
+  playButton.querySelector("span")!.textContent = player.playing ? "Pause" : "Play";
+}
+
+/** Leave playback and show the whole clip. */
+function stopPlaying(): void {
+  player.reset();
+  played = null;
+  playedRow = undefined;
+  main.classList.remove("running");
+  showProgress(trace, null);
+  showScore();
+  showPlaying();
+}
+
+const player = makePlayer(
+  () => clip.shown_samples / clip.fs,
+  () => Number(checked("speed")),
+  (seconds) => {
+    const before = played ?? -1;
+    played = seconds;
+    main.classList.add("running");
+    const row = showProgress(trace, seconds);
+    const reached = clip.beats.findLastIndex((_, i) => secondsOf(i) <= seconds && secondsOf(i) > before);
+    if (reached >= 0) {
+      choose(reached);
+      showScore();
+    } else if (before < 0) {
+      showScore();
+    }
+    // Only when the line moves to a new row, so the reader can still scroll away.
+    if (row && row !== playedRow) row.scrollIntoView({ block: "nearest" });
+    playedRow = row;
+  },
+  stopPlaying,
+);
+
+function reveal(index: number): void {
+  if (played !== null) stopPlaying();
+  choose(index);
+}
+
 /** Load the chosen clip, run the chosen model and draw. Only the latest choice is drawn. */
-async function update(newClip: boolean): Promise<void> {
+async function update(id: string): Promise<void> {
   const mine = ++request;
   delete main.dataset["ready"];
-  const id = select.value;
-  summary.textContent = "Running the model…";
+  playButton.disabled = true;
   try {
-    const next = clips.get(id) ?? (await loadJson<Clip>(`clips/${id}.json`));
-    clips.set(id, next);
-    const result = await classify(model, next);
+    const next = await loadClip(id);
+    const key = `${id}:${model}`;
+    if (!known.has(key)) summary.textContent = "Running the model…";
+    const result = known.get(key) ?? (await classify(model, next));
+    known.set(key, result);
     if (mine !== request) return;
+    if (clip) stopPlaying();
+    const before = id === clipId ? scores : [];
     clip = next;
+    clipId = id;
     scores = result;
-    if (newClip) {
+    if (!before.length) {
       // Start on the first mistake, if there is one.
-      selected = Math.max(0, clip.beats.findIndex((b, i) => answer(scores[i]!) !== b.true));
+      selected = Math.max(0, clip.beats.findIndex((_, i) => !isRight(i)));
     }
+    const card = cards.querySelector<HTMLElement>(".clip:has(:checked)")!;
+    cards.scrollTo({ left: card.offsetLeft - (cards.clientWidth - card.offsetWidth) / 2 });
     why.textContent = `${clip.chosen_by} Record ${clip.record}, from ${clip.from_seconds} s.`;
     render();
-    main.dataset["ready"] = `${id}:${model}`;
+    // Answers that differ from the other model's drop into place.
+    before.forEach((old, i) => {
+      if (answer(old) !== answer(scores[i]!)) {
+        trace.querySelector(`.beat[data-beat="${i}"]`)!.classList.add("changed");
+      }
+    });
+    playButton.disabled = false;
+    // The address always leads back to this view.
+    history.replaceState(null, "", `?clip=${id}&model=${model}`);
+    main.dataset["ready"] = key;
   } catch (error) {
     if (mine !== request) return;
     summary.textContent = "The model could not run in this browser. Try reloading the page.";
@@ -165,33 +191,28 @@ async function update(newClip: boolean): Promise<void> {
   }
 }
 
-async function showResults(): Promise<void> {
-  const results = await loadJson<Results>("results.json");
-  const { m2, m3 } = results.models;
-  document.querySelector("#results-note")!.textContent =
-    `${m3.beats.toLocaleString("en")} beats from ${m3.patients} patients, averaged over ${m3.seeds} ` +
-    `training runs. This page uses one of those runs, so it can differ. Recall is the share of a class ` +
-    `that was found; precision is the share of the model's calls that were right. A simpler tree model ` +
-    `(LightGBM) scored macro F1 ${results.lightgbm_macro_f1.toFixed(3)} on the same patients.`;
-
-  const table = document.querySelector<HTMLTableElement>("#results")!;
-  const row = (cells: string[], tag: "th" | "td" = "td") => {
-    const tr = element("tr");
-    cells.forEach((text, i) => tr.append(element(i === 0 ? "th" : tag, text)));
-    return tr;
-  };
-  table.append(row(["Class", "Shape only: recall / precision", "With timing: recall / precision"], "th"));
-  for (const name of CLASSES) {
-    const cell = (m: typeof m2) => `${percent(m.classes[name]!.recall)} / ${percent(m.classes[name]!.precision)}`;
-    table.append(row([name, cell(m2), cell(m3)]));
-  }
-  table.append(row(["Macro F1", m2.macro_f1.toFixed(3), m3.macro_f1.toFixed(3)]));
+function addCard(entry: ClipEntry, chosen: boolean): void {
+  const card = element("label", "", "clip");
+  const input = element("input");
+  Object.assign(input, { type: "radio", name: "clip", value: entry.id, checked: chosen, autocomplete: "off" });
+  input.addEventListener("change", () => void update(entry.id));
+  const facts = element("small", " ");
+  const space = element("div");
+  space.style.height = "44px";
+  card.append(input, space, element("b", entry.title), facts);
+  cards.append(card);
+  loadClip(entry.id).then(
+    (loaded) => {
+      space.append(drawPreview(loaded));
+      facts.textContent = `Record ${loaded.record}, ${loaded.beats.length} beats`;
+    },
+    () => undefined, // choosing the clip reports the problem
+  );
 }
 
 trace.addEventListener("click", (event) => {
   const button = (event.target as Element).closest<HTMLButtonElement>(".beat");
-  if (!button) return;
-  choose(Number(button.dataset["beat"]));
+  if (button) reveal(Number(button.dataset["beat"]));
 });
 
 trace.addEventListener("keydown", (event) => {
@@ -204,15 +225,31 @@ trace.addEventListener("keydown", (event) => {
   const next = moves[event.key];
   if (next === undefined) return;
   event.preventDefault();
-  choose(Math.min(Math.max(next, 0), clip.beats.length - 1));
+  reveal(Math.min(Math.max(next, 0), clip.beats.length - 1));
   trace.querySelector<HTMLButtonElement>(`.beat[data-beat="${selected}"]`)?.focus();
 });
 
-select.addEventListener("change", () => void update(true));
+playButton.addEventListener("click", () => {
+  if (player.playing) player.pause();
+  else player.play();
+  showPlaying();
+});
+
+nextButton.addEventListener("click", () => {
+  const n = clip.beats.length;
+  for (let k = 1; k <= n; k++) {
+    const i = (selected + k) % n; // round to the start after the last
+    if (isRight(i)) continue;
+    reveal(i);
+    trace.querySelector(`.beat[data-beat="${i}"]`)!.scrollIntoView({ block: "nearest" });
+    return;
+  }
+});
+
 for (const radio of document.querySelectorAll<HTMLInputElement>('input[name="model"]')) {
   radio.addEventListener("change", () => {
     model = radio.value as ModelName;
-    void update(false);
+    void update(checked("clip"));
   });
 }
 
@@ -223,11 +260,19 @@ new ResizeObserver(() => {
 }).observe(trace);
 
 async function start(): Promise<void> {
+  startTheme(get<HTMLButtonElement>("theme"));
+  const asked = new URLSearchParams(location.search);
+  if (asked.get("model") === "m2") {
+    model = "m2";
+    document.querySelector<HTMLInputElement>('input[name="model"][value="m2"]')!.checked = true;
+  }
   const index = await loadJson<ClipEntry[]>("clips/index.json");
-  for (const entry of index) select.append(new Option(entry.title, entry.id));
-  // The browser may restore the switch after a reload.
-  model = document.querySelector<HTMLInputElement>('input[name="model"]:checked')!.value as ModelName;
-  await Promise.all([showResults(), update(true)]);
+  const first = (index.find((entry) => entry.id === asked.get("clip")) ?? index[0]!).id;
+  for (const entry of index) addCard(entry, entry.id === first);
+  await Promise.all([
+    showResults(get("results-note"), get<HTMLTableElement>("results"), get("results-f1")),
+    update(first),
+  ]);
 }
 
 void start().catch((error: unknown) => {

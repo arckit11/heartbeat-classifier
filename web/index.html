@@ -6,62 +6,112 @@
     <meta name="description" content="A learning project that labels heartbeats in test recordings. Not a medical device." />
     <title>Heartbeat classifier demo (learning project)</title>
     <link rel="icon" href="data:," />
+    <script>
+      // Before the first paint, so the page never flashes the wrong theme.
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "paper");
+      } catch {
+        document.documentElement.dataset.theme = "paper";
+      }
+    </script>
   </head>
   <body>
     <p class="warning">Learning project. Not a medical device. Not for diagnosis.</p>
+    <header>
+      <span class="name">Heartbeat classifier</span>
+      <nav>
+        <a href="#results-title" class="extra">Results</a>
+        <a href="https://github.com/arckit11/heartbeat-classifier">Code</a>
+        <button id="theme" type="button" class="quiet-button">Night</button>
+      </nav>
+    </header>
+
     <main id="main">
-      <h1>Heartbeat classifier</h1>
-      <p>
-        A small neural network labels each beat in half a minute of ECG from a patient it was not
-        trained on. It runs here in your browser. Beat positions come from the dataset; the model
-        does not find the beats.
-      </p>
-
-      <div class="controls">
-        <label>
-          Clip
-          <select id="clip"></select>
-        </label>
-        <fieldset>
-          <legend>Model</legend>
-          <label><input type="radio" name="model" value="m2" /> Shape only</label>
-          <label><input type="radio" name="model" value="m3" checked /> With nearby beats and timing</label>
-        </fieldset>
-      </div>
-      <p id="why" class="note"></p>
-      <p id="summary" role="status">Loading the model…</p>
-
-      <p class="note">
-        Under each beat: the model's answer (large) above the true class (small). A mistake has a
-        red box and a ✕. N normal, S early beat from the upper heart, V early beat from the lower
-        heart, F mix of normal and V. Select a beat for details; arrow keys move between beats.
-      </p>
-      <div>
-        <div id="trace"></div>
-        <p id="picked" hidden><span></span> <a href="#detail">See details</a></p>
-      </div>
-      <p class="note">Small squares are 0.04 s wide. Height is scaled to the recording, not in millivolts.</p>
-
-      <section id="detail" aria-labelledby="detail-title" tabindex="-1"></section>
-
-      <section>
-        <h2>About these clips</h2>
+      <div class="intro">
+        <h1>Can a small model read a heart it has never met?</h1>
         <p>
-          Each was picked by a fixed rule to show one situation, including two where the model does
-          badly. Five clips say nothing about how often it is right. The table below does.
+          It labels every beat in half a minute of ECG from a patient it was not trained on. It runs
+          here, in your browser. Press play to watch it work, or select any beat to see why.
         </p>
-        <h2>Results on all unseen test patients</h2>
+      </div>
+
+      <fieldset class="clips">
+        <legend>Clip</legend>
+        <div id="clips"></div>
+      </fieldset>
+      <p id="why" class="note"></p>
+
+      <div class="bench">
+        <section class="sheet" aria-label="Trace">
+          <div class="top">
+            <p class="score" aria-hidden="true"><span id="right">–</span><span id="of"></span></p>
+            <fieldset class="switch">
+              <legend>What the model sees</legend>
+              <label><input type="radio" name="model" value="m2" autocomplete="off" /><span>Shape only</span></label>
+              <label><input type="radio" name="model" value="m3" autocomplete="off" checked /><span>With nearby beats and timing</span></label>
+            </fieldset>
+          </div>
+          <p id="summary" role="status">Loading the model…</p>
+          <p id="compare" class="note"></p>
+
+          <div class="tools">
+            <button id="play" type="button">
+              <svg viewBox="0 0 12 12" aria-hidden="true"><path class="go" d="M2 1l9 5-9 5z" /><path class="stop" d="M2 1h3v10H2zM7 1h3v10H7z" /></svg>
+              <span>Play</span>
+            </button>
+            <fieldset class="switch small">
+              <legend class="unseen">Playback speed</legend>
+              <label><input type="radio" name="speed" value="1" autocomplete="off" /><span>1×</span></label>
+              <label><input type="radio" name="speed" value="4" autocomplete="off" checked /><span>4×</span></label>
+            </fieldset>
+            <button id="next" type="button" class="quiet-button">Next mistake</button>
+          </div>
+
+          <div>
+            <div id="trace"></div>
+            <p id="picked" hidden><span></span> <a href="#detail">See details</a></p>
+          </div>
+
+          <div class="key note">
+            <p>
+              Large letter: the model's answer. Small letter: the true class. A red box with ✕ is a
+              mistake. Arrow keys move between beats.
+            </p>
+            <p>
+              <b>N</b> normal. <b>S</b> early, from the upper heart. <b>V</b> early, from the lower
+              heart. <b>F</b> mix of normal and V.
+            </p>
+            <p>Small squares are 0.04 s wide. Height is scaled to the recording, not in millivolts.</p>
+          </div>
+        </section>
+
+        <section id="detail" aria-labelledby="detail-title" tabindex="-1"></section>
+      </div>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Five clips prove nothing. The full test says more.</h2>
         <p id="results-note"></p>
-        <div class="scroll"><table id="results"></table></div>
+        <table id="results"></table>
+        <p id="results-f1"></p>
+      </section>
+
+      <section class="about">
+        <h2>What you are looking at</h2>
+        <p>
+          Each clip was picked by a fixed rule to show one situation, including two where the model
+          does badly. Beat positions come from the dataset; the model does not find the beats. The
+          average of nearby beats and the timing were worked out beforehand from the whole recording.
+        </p>
       </section>
     </main>
+
     <footer>
       <p>
         Recordings: <a href="https://physionet.org/content/mitdb/1.0.0/">MIT-BIH Arrhythmia Database</a>
         (Moody and Mark, 2001), from PhysioNet, under the
         <a href="https://opendatacommons.org/licenses/by/1-0/">Open Data Commons Attribution License v1.0</a>.
       </p>
-      <p><a href="https://github.com/arckit11/heartbeat-classifier">Code and full results</a></p>
       <p>This page takes no uploads. Learning project, not a medical device, not for diagnosis.</p>
     </footer>
     <script type="module" src="/src/main.ts"></script>
