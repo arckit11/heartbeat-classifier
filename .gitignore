@@ -1,0 +1,14 @@
+# Downloaded and prepared data stays out of Git.
+# The leading slash matters: "data/" alone would also ignore heartbeat/data/.
+/data/
+*.dat
+*.atr
+*.hea
+
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+web/dist/
