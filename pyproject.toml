@@ -18,6 +18,9 @@ dependencies = [
     "wfdb>=7.0,<7.1",
 ]
 
+[project.scripts]
+heartbeat = "heartbeat.cli:main"
+
 [dependency-groups]
 dev = [
     "mypy",
@@ -46,3 +49,8 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 [tool.mypy]
 strict = true
 files = ["heartbeat", "scripts", "tests"]
+
+# Libraries that ship without type information.
+[[tool.mypy.overrides]]
+module = ["scipy.*", "wfdb.*"]
+ignore_missing_imports = true

@@ -1,0 +1,18 @@
+raw_dir: data/raw
+processed_dir: data/processed
+report_dir: reports/data
+
+target_fs: 128
+band_hz: [0.5, 40.0]
+filter_order: 3
+window_before_s: 0.28
+window_after_s: 0.42
+# A beat's height is measured this far either side of its position: enough for the QRS
+# spike, not for the T wave that follows.
+height_half_width_s: 0.1
+
+# channel: which lead to read. records and beats: what PhysioNet publishes, used as a check.
+databases:
+  mitdb: {channel: 0, records: 48, beats: 109494}
+  incartdb: {channel: 1, lead: II, records: 75, beats: 175907}
+  svdb: {channel: 0, records: 78, beats: 184583}

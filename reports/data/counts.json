@@ -1,0 +1,129 @@
+{
+  "databases": {
+    "mitdb": {
+      "records": 48,
+      "patients": 47,
+      "beats_in_files": 109494,
+      "published_beats": 109494,
+      "dropped_symbol_beats": 8043,
+      "edge_beats": 41,
+      "usable": {
+        "N": 90592,
+        "S": 2781,
+        "V": 7235,
+        "F": 802
+      },
+      "symbols": {
+        "/": 7028,
+        "A": 2546,
+        "E": 106,
+        "F": 803,
+        "J": 83,
+        "L": 8075,
+        "N": 75052,
+        "Q": 33,
+        "R": 7259,
+        "S": 2,
+        "V": 7130,
+        "a": 150,
+        "e": 16,
+        "f": 982,
+        "j": 229
+      },
+      "leads": {
+        "MLII": 45,
+        "V5": 3
+      },
+      "missing_samples_filled": 0
+    },
+    "incartdb": {
+      "records": 75,
+      "patients": 32,
+      "beats_in_files": 175907,
+      "published_beats": 175907,
+      "dropped_symbol_beats": 6,
+      "edge_beats": 60,
+      "usable": {
+        "N": 153656,
+        "S": 1959,
+        "V": 20007,
+        "F": 219
+      },
+      "symbols": {
+        "A": 1944,
+        "B": 1,
+        "F": 219,
+        "N": 150410,
+        "Q": 6,
+        "R": 3174,
+        "S": 16,
+        "V": 20013,
+        "j": 92,
+        "n": 32
+      },
+      "leads": {
+        "II": 75
+      },
+      "missing_samples_filled": 0
+    },
+    "svdb": {
+      "records": 78,
+      "patients": 78,
+      "beats_in_files": 184583,
+      "published_beats": 184583,
+      "dropped_symbol_beats": 79,
+      "edge_beats": 63,
+      "usable": {
+        "N": 162281,
+        "S": 12196,
+        "V": 9941,
+        "F": 23
+      },
+      "symbols": {
+        "B": 1,
+        "F": 23,
+        "J": 9,
+        "N": 162339,
+        "Q": 79,
+        "S": 12188,
+        "V": 9943,
+        "a": 1
+      },
+      "leads": {
+        "ECG1": 78
+      },
+      "missing_samples_filled": 0
+    }
+  },
+  "splits": {
+    "ds1": {
+      "N": 45847,
+      "S": 944,
+      "V": 3788,
+      "F": 414
+    },
+    "ds2": {
+      "N": 44239,
+      "S": 1837,
+      "V": 3220,
+      "F": 388
+    },
+    "paced": {
+      "N": 506,
+      "S": 0,
+      "V": 227,
+      "F": 0
+    },
+    "ds2_without_202": {
+      "N": 42179,
+      "S": 1782,
+      "V": 3201,
+      "F": 387
+    }
+  },
+  "mitdb_records_not_lead_II": {
+    "102": "V5",
+    "104": "V5",
+    "114": "V5"
+  }
+}
