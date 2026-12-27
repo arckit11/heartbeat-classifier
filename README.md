@@ -4,7 +4,7 @@ A small PyTorch model that labels heartbeats in ECG recordings, tested on patien
 
 **Learning project. Not a medical device. Not for diagnosis.**
 
-Work in progress: see [PROGRESS.md](PROGRESS.md). The models are trained and tested, and the
+Work in progress. The models are trained and tested, and the
 demo runs locally; it is not published yet and the full write-up is not done. Results: [targets met and missed](reports/targets.md),
 [random split against patient split](reports/e1/results.md),
 [does context help](reports/e2/results.md), [other hospitals](reports/e4/results.md),

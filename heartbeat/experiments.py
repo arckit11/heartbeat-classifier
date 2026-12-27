@@ -34,7 +34,7 @@ from heartbeat.settings import Settings
 N, S, V = (CLASS_NAMES.index(name) for name in ("N", "S", "V"))
 DISCLAIMER = "Learning project. Not a medical device. Not for diagnosis."
 DATABASE_NAMES = {"incartdb": "INCART", "svdb": "SVDB"}
-# Set in the plan, before any test beat was scored.
+# Set before any test beat was scored.
 MAX_PARAMETERS = 1_000_000
 
 
@@ -235,7 +235,7 @@ def write_e5(out: Path, ds2: TestSet, worst: int = 5) -> dict[str, Any]:
 
 
 def judge_targets(m3: dict[str, Any], parameters: int) -> list[dict[str, Any]]:
-    """The four targets from the plan, on M3's average over seeds."""
+    """The four targets, on M3's average over seeds."""
     rows = []
     for target, what, name, measure, goal in (
         ("T1", "V recall", "V", "recall", 0.88),

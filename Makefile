@@ -19,6 +19,6 @@ verify-web:
 demo:
 	cd web && npm ci && npm run build && npm run preview
 
-# Fails on purpose until its phase, so nothing looks done early.
+# Fails on purpose until it is written, so nothing looks done early.
 check-claims:
-	@echo "check-claims: not built yet (Phase 6)"; exit 1
+	@echo "check-claims: not built yet"; exit 1
