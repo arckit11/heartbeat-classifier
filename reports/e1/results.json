@@ -1,0 +1,594 @@
+{
+  "lgbm_random_split_wrong": {
+    "beats": 49684,
+    "patients": 43,
+    "classes": {
+      "N": {
+        "beats": 44405,
+        "from_one_patient": 0.0417,
+        "recall": 0.9992,
+        "recall_interval": [
+          0.9984,
+          0.9997
+        ],
+        "precision": 0.9946,
+        "precision_interval": [
+          0.9919,
+          0.9968
+        ],
+        "f1": 0.9969,
+        "f1_interval": [
+          0.9953,
+          0.9982
+        ]
+      },
+      "S": {
+        "beats": 1392,
+        "from_one_patient": 0.4921,
+        "recall": 0.9016,
+        "recall_interval": [
+          0.7504,
+          0.9489
+        ],
+        "precision": 0.9759,
+        "precision_interval": [
+          0.9106,
+          0.993
+        ],
+        "f1": 0.9373,
+        "f1_interval": [
+          0.825,
+          0.9697
+        ]
+      },
+      "V": {
+        "beats": 3503,
+        "from_one_patient": 0.141,
+        "recall": 0.9812,
+        "recall_interval": [
+          0.9665,
+          0.9902
+        ],
+        "precision": 0.9831,
+        "precision_interval": [
+          0.9689,
+          0.9924
+        ],
+        "f1": 0.9821,
+        "f1_interval": [
+          0.9682,
+          0.9905
+        ]
+      },
+      "F": {
+        "beats": 384,
+        "from_one_patient": 0.4792,
+        "recall": 0.6901,
+        "recall_interval": [
+          0.0,
+          0.772
+        ],
+        "precision": 0.9075,
+        "precision_interval": [
+          0.0,
+          0.9613
+        ],
+        "f1": 0.784,
+        "f1_interval": [
+          0.0,
+          0.8547
+        ]
+      }
+    },
+    "macro_f1": 0.9251,
+    "macro_f1_interval": [
+      0.7156,
+      0.9461
+    ],
+    "accuracy": 0.9928,
+    "accuracy_interval": [
+      0.9888,
+      0.9959
+    ],
+    "confusion": [
+      [
+        44369,
+        23,
+        9,
+        4
+      ],
+      [
+        123,
+        1255,
+        14,
+        0
+      ],
+      [
+        35,
+        8,
+        3437,
+        23
+      ],
+      [
+        83,
+        0,
+        36,
+        265
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        99.9189,
+        0.0518,
+        0.0203,
+        0.009
+      ],
+      [
+        8.8362,
+        90.158,
+        1.0057,
+        0.0
+      ],
+      [
+        0.9991,
+        0.2284,
+        98.1159,
+        0.6566
+      ],
+      [
+        21.6146,
+        0.0,
+        9.375,
+        69.0104
+      ]
+    ],
+    "training_beats": 50993,
+    "training_from_one_patient": {
+      "N": 0.0403,
+      "S": 0.5018,
+      "V": 0.1421,
+      "F": 0.4641
+    },
+    "patients_in_both_sets": 43
+  },
+  "lgbm_patient_split": {
+    "beats": 49684,
+    "patients": 22,
+    "classes": {
+      "N": {
+        "beats": 44239,
+        "from_one_patient": 0.0621,
+        "recall": 0.9934,
+        "recall_interval": [
+          0.9863,
+          0.9988
+        ],
+        "precision": 0.9575,
+        "precision_interval": [
+          0.8954,
+          0.995
+        ],
+        "f1": 0.9751,
+        "f1_interval": [
+          0.9412,
+          0.9952
+        ]
+      },
+      "S": {
+        "beats": 1837,
+        "from_one_patient": 0.7523,
+        "recall": 0.1176,
+        "recall_interval": [
+          0.0624,
+          0.4554
+        ],
+        "precision": 0.6189,
+        "precision_interval": [
+          0.3094,
+          0.907
+        ],
+        "f1": 0.1976,
+        "f1_interval": [
+          0.114,
+          0.5287
+        ]
+      },
+      "V": {
+        "beats": 3220,
+        "from_one_patient": 0.2578,
+        "recall": 0.9581,
+        "recall_interval": [
+          0.9201,
+          0.9817
+        ],
+        "precision": 0.9079,
+        "precision_interval": [
+          0.7442,
+          0.9681
+        ],
+        "f1": 0.9323,
+        "f1_interval": [
+          0.8335,
+          0.968
+        ]
+      },
+      "F": {
+        "beats": 388,
+        "from_one_patient": 0.933,
+        "recall": 0.0206,
+        "recall_interval": [
+          0.0,
+          0.0219
+        ],
+        "precision": 0.2286,
+        "precision_interval": [
+          0.0,
+          0.6
+        ],
+        "f1": 0.0378,
+        "f1_interval": [
+          0.0,
+          0.042
+        ]
+      }
+    },
+    "macro_f1": 0.5357,
+    "macro_f1_interval": [
+      0.4943,
+      0.6225
+    ],
+    "accuracy": 0.9512,
+    "accuracy_interval": [
+      0.8892,
+      0.9893
+    ],
+    "confusion": [
+      [
+        43949,
+        112,
+        163,
+        15
+      ],
+      [
+        1496,
+        216,
+        118,
+        7
+      ],
+      [
+        109,
+        21,
+        3085,
+        5
+      ],
+      [
+        348,
+        0,
+        32,
+        8
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        99.3445,
+        0.2532,
+        0.3685,
+        0.0339
+      ],
+      [
+        81.4371,
+        11.7583,
+        6.4235,
+        0.3811
+      ],
+      [
+        3.3851,
+        0.6522,
+        95.8075,
+        0.1553
+      ],
+      [
+        89.6907,
+        0.0,
+        8.2474,
+        2.0619
+      ]
+    ],
+    "training_beats": 50993,
+    "training_from_one_patient": {
+      "N": 0.0697,
+      "S": 0.4057,
+      "V": 0.2619,
+      "F": 0.8986
+    },
+    "patients_in_both_sets": 1
+  },
+  "lgbm_patient_split_without_202": {
+    "beats": 47549,
+    "patients": 21,
+    "classes": {
+      "N": {
+        "beats": 42179,
+        "from_one_patient": 0.0651,
+        "recall": 0.9932,
+        "recall_interval": [
+          0.9855,
+          0.9989
+        ],
+        "precision": 0.956,
+        "precision_interval": [
+          0.8908,
+          0.9953
+        ],
+        "f1": 0.9743,
+        "f1_interval": [
+          0.9392,
+          0.9955
+        ]
+      },
+      "S": {
+        "beats": 1782,
+        "from_one_patient": 0.7755,
+        "recall": 0.1094,
+        "recall_interval": [
+          0.0578,
+          0.4654
+        ],
+        "precision": 0.5945,
+        "precision_interval": [
+          0.2612,
+          0.9032
+        ],
+        "f1": 0.1848,
+        "f1_interval": [
+          0.1043,
+          0.525
+        ]
+      },
+      "V": {
+        "beats": 3201,
+        "from_one_patient": 0.2593,
+        "recall": 0.9581,
+        "recall_interval": [
+          0.9211,
+          0.9798
+        ],
+        "precision": 0.9101,
+        "precision_interval": [
+          0.742,
+          0.9727
+        ],
+        "f1": 0.9335,
+        "f1_interval": [
+          0.8287,
+          0.9689
+        ]
+      },
+      "F": {
+        "beats": 387,
+        "from_one_patient": 0.9354,
+        "recall": 0.0207,
+        "recall_interval": [
+          0.0,
+          0.022
+        ],
+        "precision": 0.2667,
+        "precision_interval": [
+          0.0,
+          0.6667
+        ],
+        "f1": 0.0384,
+        "f1_interval": [
+          0.0,
+          0.0421
+        ]
+      }
+    },
+    "macro_f1": 0.5327,
+    "macro_f1_interval": [
+      0.492,
+      0.6226
+    ],
+    "accuracy": 0.9498,
+    "accuracy_interval": [
+      0.8888,
+      0.9902
+    ],
+    "confusion": [
+      [
+        41894,
+        112,
+        163,
+        10
+      ],
+      [
+        1472,
+        195,
+        108,
+        7
+      ],
+      [
+        108,
+        21,
+        3067,
+        5
+      ],
+      [
+        347,
+        0,
+        32,
+        8
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        99.3243,
+        0.2655,
+        0.3864,
+        0.0237
+      ],
+      [
+        82.6038,
+        10.9428,
+        6.0606,
+        0.3928
+      ],
+      [
+        3.3739,
+        0.656,
+        95.8138,
+        0.1562
+      ],
+      [
+        89.6641,
+        0.0,
+        8.2687,
+        2.0672
+      ]
+    ]
+  },
+  "always_normal": {
+    "beats": 49684,
+    "patients": 22,
+    "classes": {
+      "N": {
+        "beats": 44239,
+        "from_one_patient": 0.0621,
+        "recall": 1.0,
+        "recall_interval": [
+          1.0,
+          1.0
+        ],
+        "precision": 0.8904,
+        "precision_interval": [
+          0.8215,
+          0.9475
+        ],
+        "f1": 0.942,
+        "f1_interval": [
+          0.902,
+          0.9731
+        ]
+      },
+      "S": {
+        "beats": 1837,
+        "from_one_patient": 0.7523,
+        "recall": 0.0,
+        "recall_interval": [
+          0.0,
+          0.0
+        ],
+        "precision": null,
+        "precision_interval": [
+          null,
+          null
+        ],
+        "f1": 0.0,
+        "f1_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "V": {
+        "beats": 3220,
+        "from_one_patient": 0.2578,
+        "recall": 0.0,
+        "recall_interval": [
+          0.0,
+          0.0
+        ],
+        "precision": null,
+        "precision_interval": [
+          null,
+          null
+        ],
+        "f1": 0.0,
+        "f1_interval": [
+          0.0,
+          0.0
+        ]
+      },
+      "F": {
+        "beats": 388,
+        "from_one_patient": 0.933,
+        "recall": 0.0,
+        "recall_interval": [
+          0.0,
+          0.0
+        ],
+        "precision": null,
+        "precision_interval": [
+          null,
+          null
+        ],
+        "f1": 0.0,
+        "f1_interval": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "macro_f1": 0.2355,
+    "macro_f1_interval": [
+      0.2255,
+      0.2433
+    ],
+    "accuracy": 0.8904,
+    "accuracy_interval": [
+      0.8215,
+      0.9475
+    ],
+    "confusion": [
+      [
+        44239,
+        0,
+        0,
+        0
+      ],
+      [
+        1837,
+        0,
+        0,
+        0
+      ],
+      [
+        3220,
+        0,
+        0,
+        0
+      ],
+      [
+        388,
+        0,
+        0,
+        0
+      ]
+    ],
+    "confusion_row_percent": [
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        100.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ]
+  }
+}

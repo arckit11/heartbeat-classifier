@@ -10,7 +10,7 @@ from numpy.typing import NDArray
 from heartbeat.data.labels import CLASS_NAMES
 from heartbeat.data.prepare import Config, load_record
 from heartbeat.data.splits import DS1, DS2, SAME_PERSON
-from heartbeat.evaluate import markdown, percent, score
+from heartbeat.evaluate import largest_patient_share, markdown, percent, score
 from heartbeat.models.features import BeatSet, join, record_beats
 from heartbeat.models.lgbm import predict_lgbm, train_lgbm
 from heartbeat.settings import Settings
@@ -47,6 +47,9 @@ def lgbm_run(train: BeatSet, test: BeatSet, settings: Settings) -> dict[str, Any
     predicted = predict_lgbm(train_lgbm(train, settings), test)
     result = score(test.labels, predicted, test.patients, settings)
     result["training_beats"] = len(train)
+    result["training_from_one_patient"] = dict(
+        zip(CLASS_NAMES, largest_patient_share(train.labels, train.patients), strict=True)
+    )
     result["patients_in_both_sets"] = len(set(train.patients) & set(test.patients))
     return result
 
@@ -102,6 +105,11 @@ def run_e1(config: Config, settings: Settings) -> dict[str, dict[str, Any]]:
         "",
         side_by_side(results),
     ]
-    text += [markdown(TITLES[key], result) for key, result in results.items()]
+    for key, result in results.items():
+        text.append(markdown(TITLES[key], result))
+        if "training_from_one_patient" in result:
+            shares = result["training_from_one_patient"].items()
+            listed = ", ".join(f"{name} {percent(share)}" for name, share in shares)
+            text.append(f"In training, the most from one patient: {listed}.\n")
     (out / "results.md").write_text("\n".join(text))
     return results

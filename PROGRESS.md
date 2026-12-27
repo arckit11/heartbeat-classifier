@@ -4,7 +4,7 @@
 |---|---|---|
 | 0 | Preflight and skeleton | DONE |
 | 1 | Data | DONE |
-| 2 | Baselines | TODO |
+| 2 | Baselines | DONE |
 | 3 | CNN | TODO |
 | 4 | Final test | TODO |
 | 5 | Demo | TODO |
@@ -26,3 +26,13 @@
   on its peak after resampling. The peak test fails if 128/257 is rounded to 1/2.
 - Looked at 20 DS1 beats per class: `reports/data/beats_ds1.png`.
 - `make verify`: exit 0, 39 tests (7 need the downloaded data and are skipped without it).
+
+## Phase 2 (2026-12-27)
+
+- Scoring is tested on a ten-beat case worked out by hand. Intervals resample patients.
+- E1 for M1, in `reports/e1/results.md`. Settings were committed before DS2 was scored.
+- Unseen patients: macro F1 0.536, V recall 95.8%, S recall 11.8%.
+- Random split (wrong): macro F1 0.925, S recall 90.2%.
+- Missed: macro F1 is 4.4 points under the earlier 0.58 estimate, mostly class F. See
+  `docs/DECISIONS.md`.
+- `make verify`: exit 0, 54 tests.

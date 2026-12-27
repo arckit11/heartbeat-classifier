@@ -43,6 +43,12 @@ def metrics(matrix: Counts) -> dict[str, NDArray[np.float64]]:
     }
 
 
+def largest_patient_share(true: Counts, patients: NDArray[np.str_]) -> list[float | None]:
+    """For each class, the fraction of its beats that come from its single biggest patient."""
+    counts = per_patient_confusion(true, true, patients).sum(axis=2)  # patients by classes
+    return [number(v) for v in divide(counts.max(axis=0), counts.sum(axis=0))]
+
+
 def number(value: float) -> float | None:
     """For JSON, which has no NaN."""
     return None if np.isnan(value) else round(float(value), 4)
@@ -61,9 +67,10 @@ def score(
     )
     ends = {name: interval(values, settings.level) for name, values in draws.items()}
 
+    shares = largest_patient_share(true, patients)
     classes: dict[str, Any] = {}
     for i, name in enumerate(CLASS_NAMES):
-        classes[name] = {"beats": int(matrix[i].sum())}
+        classes[name] = {"beats": int(matrix[i].sum()), "from_one_patient": shares[i]}
         for measure in MEASURES:
             classes[name][measure] = number(point[measure][i])
             classes[name][f"{measure}_interval"] = [number(v) for v in ends[measure][:, i]]
@@ -99,12 +106,13 @@ def markdown(title: str, result: dict[str, Any]) -> str:
         "",
         f"{result['beats']:,} beats from {result['patients']} patients.",
         "",
-        "| Class | Beats | Recall | Precision | F1 |",
-        "|---|---|---|---|---|",
+        "| Class | Beats | Most from one patient | Recall | Precision | F1 |",
+        "|---|---|---|---|---|---|",
     ]
     for name, row in result["classes"].items():
         cells = [with_interval(row[m], row[f"{m}_interval"]) for m in MEASURES]
-        lines.append(f"| {name} | {row['beats']:,} | " + " | ".join(cells) + " |")
+        start = f"| {name} | {row['beats']:,} | {percent(row['from_one_patient'])} | "
+        lines.append(start + " | ".join(cells) + " |")
     low, high = result["macro_f1_interval"]
     lines += [
         "",

@@ -26,3 +26,28 @@ Design choices, newest last.
   treated as one patient.
 - The beat plot shows DS1 only, so test beats are not inspected.
 - `wfdb` 7 also deprecates `rdrecord` and `rdheader`, so `read_record` and `read_header` are used.
+
+## Phase 2
+
+- "Nearby beats" are up to 8 before and 8 after, not the beat itself. The local average gap and its
+  variation use the 8 gaps each side. Both look ahead, so they suit recorded files.
+- A gap that does not exist (first or last beat) is filled with the local average.
+- M1 is LightGBM with 120 trees and default settings: no class weights, nothing tuned.
+- The random split (the wrong one) pools DS1 and DS2 and draws a test set the size of DS2,
+  without stratifying.
+- Intervals come from 2,000 resamples of patients. A draw with no beats of a class, or no
+  predictions of it, is skipped for that class.
+- Precision is undefined for a class never predicted. Its F1 counts as 0.
+
+### M1 is below the earlier estimate for macro F1
+
+On DS2, M1 has macro F1 0.536, where an earlier exploratory run gave 0.58. That is 4.4 points,
+more than the 3 allowed without an explanation. V recall agrees (95.8% against 95.4%), and S recall
+is close (11.8% against 12.7%), though S precision is higher (61.9% against 41.5%).
+
+- The gap is in class F: recall 2.1% against 14.4%. N, S and V together average 0.702.
+- F is nearly one person on each side: 90% of DS1's F beats are in record 208, and 93% of DS2's are
+  in record 213. So the F score rests on how alike two people's beats are.
+- The likely cause is that the earlier run's features were defined a little differently. They were
+  not recorded. This is not proven: trying variants against DS2 would be tuning on the test set.
+- The 95% interval for macro F1 (0.494 to 0.623) includes 0.58.
